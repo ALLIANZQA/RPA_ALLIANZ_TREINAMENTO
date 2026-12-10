@@ -110,6 +110,20 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 
+
+import java.net.URI;
+
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import org.openqa.selenium.Cookie;
+
+
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+
 /**
  * @author T_dvlopes
  *
@@ -337,9 +351,11 @@ public class rpaCommands  {
 	}
 
 	public static void acessaAmbienteGestorOperacoes( String aba, String a ){
+		System.out.println(aba)
 		try{
 			WebUI.delay(2)
 			auxiliares.UserPassword.getUsuarioSenha(aba)
+			System.out.println("["+auxiliares.UserPassword.getDominio()+" "+auxiliares.UserPassword.getEmail()+" "+auxiliares.UserPassword.getSenha()+"]")
 			realizaLoginGestorOperacoes(auxiliares.UserPassword.getDominio(), auxiliares.UserPassword.getEmail(), auxiliares.UserPassword.getSenha())
 			WebUI.delay(2)
 			clickXpath('//*/div/button',0);
@@ -495,6 +511,64 @@ public class rpaCommands  {
 
 		return elementreturn;
 	}
+	
+	public static downloadArquivo(String xpathElemento){
+		
+		
+		WebDriver driver = DriverFactory.getWebDriver();
+	//	WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(1));
+	//	WebElement botaoDownload = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(xpathElemento)));
+	//	botaoDownload.click();
+	
+	//	String xpathElemento = "//a[contains(text(), 'Baixar PDF')]";
+		WebDriverWait wait = new WebDriverWait(driver, 15);
+		WebElement elemento = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(xpathElemento)));
+		
+		String urlPdf = elemento.getAttribute("href");
+		
+		if (urlPdf == null || urlPdf.isEmpty()) {
+		   throw new RuntimeException("O elemento não possui uma URL válida no atributo informado.");
+		}
+		
+		
+		Set<Cookie> cookies = driver.manage().getCookies();
+		StringBuilder cookieBuilder = new StringBuilder();
+		for (Cookie cookie : cookies) {
+			if (cookieBuilder.length() > 0) {
+				cookieBuilder.append("; ");
+			}
+			cookieBuilder.append(cookie.getName()).append("=").append(cookie.getValue());
+		}
+		String cookieHeader = cookieBuilder.toString();
+		
+		
+		
+		URL url = new URL(urlPdf);
+		HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+		connection.setRequestMethod("GET");
+		connection.setRequestProperty("Cookie", cookieHeader);
+		connection.setRequestProperty("User-Agent", "Mozilla/5.0");
+		connection.setInstanceFollowRedirects(true);
+
+		int statusCode = connection.getResponseCode();
+		
+		if(statusCode == HttpURLConnection.HTTP_OK) {
+			
+			Path destinoArquivo = Paths.get("C:\\downloads_pdf\\arquivo_baixado.pdf");
+			Files.createDirectories(destinoArquivo.getParent());
+			
+		
+			
+		} else {
+          System.err.println("Falha no download. Código HTTP: " + statusCode);
+        }
+		
+	
+
+		connection.disconnect();
+	}
+	
+	
 
 	/**
 	 * Recupera elemento e retorna o elemento ou 'SEM ERRO'
@@ -1056,6 +1130,7 @@ public class rpaCommands  {
 		String IntranetTransacional = props.getProperty("IntranetTransacional");
 		String IntranetDesenvolvimento = props.getProperty("IntranetDesenvolvimento");
 		String GestorOperacoes = props.getProperty("GestorOperacoes");
+		String ForceTicket = props.getProperty("ForceTicket");
 		Map<String, String> urls = new HashMap<String, String>()
 		urls.put('MatrizAceitação', MatrizAceitação);
 		urls.put('MatrizProdução', MatrizProdução);
@@ -1065,6 +1140,7 @@ public class rpaCommands  {
 		urls.put('IntranetTransacional', IntranetTransacional);
 		urls.put('IntranetDesenvolvimento', IntranetDesenvolvimento);
 		urls.put('GestorOperacoes', GestorOperacoes);
+		urls.put('ForceTicket', ForceTicket);
 		return urls.get(url.toString());
 	}
 
@@ -1188,8 +1264,46 @@ public class rpaCommands  {
 					listOfElements[i].sendKeys(password);
 				}
 			}
-
+			
 			clickXpath('//*/div/button',1);
+			WebUI.delay(5);
+			System.err.println();
+		}catch(Exception e)
+		{
+			System.err.println('Falha ao realizar Login "TELA AllianzNet PRODUÇÃO"\n'+e);
+			finalizar();
+		}
+	}
+	
+	/**Realiza Login Intranet recebendo por parametro:
+	 * @param user
+	 * @param password
+	 *
+	 *
+	 * @author T_dvlopes
+	 */
+	public static void realizaLoginTelaForceTicket(String user, String password){
+		System.err.println("User ["+user+"] Pwr ["+password+"]");
+		try{
+			WebUI.delay(5);
+			String xpath = '//*[@id="root"]/div/div/div/div[2]/form/div/div';
+			String tag = "input";
+			selecionaListaDeElementos(xpath,tag)
+			for(int i = 0; i < listOfElements.size(); i++){
+				WebUI.delay(2);
+				if(listOfElements[i].getAttribute("placeholder").equals("Insira seu e-mail")){
+					listOfElements[i].click()
+					listOfElements[i].sendKeys(user);
+				}
+
+				if(listOfElements[i].getAttribute("placeholder").equals("Insira sua senha")){
+					listOfElements[i].click()
+					listOfElements[i].sendKeys(password);
+				}
+			}
+			
+			clickXpath('//*[@id="root"]/div/div/div/div[2]/form/div/div/div[3]/div[1]/div/div',1);
+			WebUI.delay(5);
 			System.err.println();
 		}catch(Exception e)
 		{
@@ -2681,6 +2795,33 @@ public class rpaCommands  {
 		}
 	}
 
+	
+	/**
+	 * @author ALZ_ServiceQA
+	 * @param xpath
+	 * @return
+	 */
+	public static clicarEmElementoDaTelaControl(String xpath, int dalayfor){
+		if(dalayfor>0){
+			WebUI.delay(dalayfor)
+		}
+		WebDriver driver = DriverFactory.getWebDriver()
+		WebElement elementToDoubleClick = driver.findElement(By.xpath(xpath));
+		// Instantiate Actions class
+		Actions actions = new Actions(driver);
+		// Perform double-click
+		actions.keyDown(Keys.CONTROL) // Pressiona e segura a tecla Ctrl
+               .click(elementToDoubleClick)       // Clica no elemento
+               .keyUp(Keys.CONTROL)   // Solta a tecla Ctrl
+               .perform();        
+		// Optionally, you can add a print statement to verify
+		System.out.println("Double-click action performed successfully.");
+		if(dalayfor>0){
+			WebUI.delay(dalayfor)
+		}
+	}
+	
+	
 
 	/**
 	 * @author ALZ_ServiceQA
@@ -3609,6 +3750,27 @@ public class rpaCommands  {
 		}
 		WebUI.delay(2)
 	}
+	
+	/**
+	 * @author T_DCDias
+	 * @return
+	 */
+	public static selecionaTipoSelecaoItemLista(String tipo,String xpath , String tag ){
+		WebUI.delay(2)
+		selecionaListaDeElementos(xpath,tag)
+		System.err.println("TO FOUND ["+tipo+"]")
+		for(int i = 0; i < listOfElements.size(); i++){
+			System.err.println("["+i+"] ["+listOfElements[i].getText()+"]")
+			if(tipo.toString().contains(listOfElements[i].getText())){
+				System.err.println("FOUND ["+i+"] ["+listOfElements[i].getText()+"]")
+				listOfElements[i+1].click()
+				break
+			}
+		}
+		WebUI.delay(2)
+	}
+	
+	
 
 	/**
 	 * @author T_DCDias
@@ -4427,6 +4589,8 @@ public class rpaCommands  {
 			listOfAlerts.add("Placa não preenchida!")
 			listOfAlerts.add(" Para Auto Frotas o mÃ­nimo sÃ£o 1 itens. Cotar no produto Auto Individual.")
 			listOfAlerts.add(" Apolice com sinistro posterior a data de anulacao")
+			listOfAlerts.add(" Apólice já cancelada.")
+			
 			
 			for(int i = 0; i < listOfAlerts.size(); i++){
 				System.err.println("["+i+"] ["+listOfAlerts[i]+"]")
@@ -4713,6 +4877,7 @@ public class rpaCommands  {
 		listOfAlerts.add("CANCELAMENTO E SUSPENSÕES")
 		listOfAlerts.add("EDITOR DE NOTAS/AGENDA")
 		listOfAlerts.add("GESTOR DE OPERAÇÕES")
+		listOfAlerts.add("APPLICATION.PAGE.PDADOSRISCORESIDIGIT")
 		//		listOfAlerts.add("Lista bloqueios")
 		//listOfAlerts.add("PANTALLA ESPECIFICA POR DEFINIR")
 		//	listOfAlerts.add(" Emissão não permitida! Fora do prazo de 30 dias permitido pela SUSEP")
@@ -5153,15 +5318,17 @@ public class rpaCommands  {
 		abreReferencia();
 		//SELECIONAR
 		WebUI.delay(2);
-		System.out.println("Processo ["+registros[6]+"]")
-		MenuMatriz.subMenu('//*[@id="nx-dropdown-modal-1"]', "div",processoFGEditorCorrespondencia(registros[a]))
+		System.out.println("Processo ["+registros[a]+"]")
+		MenuMatriz.subMenu('//*[@id="cdk-overlay-0"]/div', "nx-dropdown-item",processoFGEditorCorrespondencia(registros[a]))
 		switch(registros[a]){
 			case "Apólice":
-			//Proposta
-				preencheXpath('//*[@id="nx-input-1"]', registros[b],0);
-			//Aplica
-				preencheXpath('//*[@id="nx-input-2"]', registros[c],0);
-			//Pesquisar
+				//Proposta
+				clickXpath('//*[@id="componenteReferencia"]/div/div[1]/div[3]/nx-formfield/div/div/div/div/div/div', 1);
+				preencheXpath('/html/body/div[1]/div/app-root/file-management/app-filereference/div/div/div[1]/div[3]/nx-formfield/div/div/div/div/div/div/input', registros[b],0);
+				//Aplica
+				clickXpath('//*[@id="componenteReferencia"]/div/div[1]/div[4]/nx-formfield/div/div/div/div/div/div', 1);
+				preencheXpath('/html/body/div[1]/div/app-root/file-management/app-filereference/div/div/div[1]/div[4]/nx-formfield/div/div/div/div/div/div/input', registros[c],0);
+				//Pesquisar
 				clickXpath('//*[@id="componenteReferencia"]/div/div[1]/div[11]/nx-icon', 1);
 				break;
 			case "Cliente":
@@ -5239,6 +5406,15 @@ public class rpaCommands  {
 		return linhas;
 	}
 
+	/**
+	 * @author ALZ_SUP54955
+	 * @return
+	 */
+	public static acessoAmbienteForce(String a){
+		iniciaAplicacaoMatrizCommands(a);
+		auxiliares.UserPassword.getUsuarioSenha(a)
+		realizaLoginTelaForceTicket(auxiliares.UserPassword.getUser(),auxiliares.UserPassword.getSenha());
+	}
 
 
 

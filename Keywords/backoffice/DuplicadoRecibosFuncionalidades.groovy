@@ -246,7 +246,15 @@ public class DuplicadoRecibosFuncionalidades extends rpaCommands {
 		return enviado;
 	}
 	
-	
+	/**
+	 * @author ALZ_SUP54955
+	 * @param registros
+	 * @param aba
+	 * @param linha
+	 * @param path
+	 * @param a
+	 * @return
+	 */
 	public static boolean recibo(List<String> registros, String aba, int linha, String path, String a){
 		System.out.println()
 		boolean r = true;
@@ -255,7 +263,7 @@ public class DuplicadoRecibosFuncionalidades extends rpaCommands {
 		if(registros[18].toString().equals("Processar")){
 		   initRecibo();
 		   WebUI.delay(15);
-		   alteraJanejaGenerica(1, 0);
+		   alteraJanejaGenerica(1, 15);
 		   String telaSegundaViaRecibo = recuperaValor('//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0)
 		   System.out.println(telaSegundaViaRecibo)
 	 	   if(listaDeTelas("2ª VIA-RECIBO")){
@@ -278,7 +286,7 @@ public class DuplicadoRecibosFuncionalidades extends rpaCommands {
 			   System.out.println();
 			   //Aceitar
 			   selecionaItemListaTimer("Aceitar",'//*[@id="seccionBusquedaRecibosSectionBar"]/table/tbody/tr/td' , "div",0 )
-			   WebUI.delay(15);
+			   WebUI.delay(25);
 			   System.out.println();
 			   transfereArquivoDePasta("AllianzSegurosBrasil")
 			   WebUI.delay(10);
@@ -418,9 +426,9 @@ public class DuplicadoRecibosFuncionalidades extends rpaCommands {
 				} else{
 				  //Editor de correspondencia
 				  selecionaItemLista("Editor correspondencia",'/*/body/div[1]/div/app-root/file-management/app-header/div/nx-ibl-header/nx-ibl-navigation/div/div[1]/nx-ibl-navigation-desktop/div[1]/div/div' , "span" )
-				  alteraJanejaGenerica(2, 5);
+				  alteraJanejaGenerica(2, 10);
 				  //Editor Correspondencia
-				  WebUI.delay(5);
+				  //WebUI.delay(5);
 				  String telaEditorCorrespondencia = recuperaValor('//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0)
 				  System.out.println(telaEditorCorrespondencia )
 				  if(listaDeTelas(telaEditorCorrespondencia)){
@@ -446,7 +454,6 @@ public class DuplicadoRecibosFuncionalidades extends rpaCommands {
 					  WebUI.delay(2);
 					  //Continuar
 					  selecionaItemLista("Continuar",'//*[@id="divAppContent"]/table' , "div" )
-					  
 					  
 					  WebUI.delay(2);
 					  

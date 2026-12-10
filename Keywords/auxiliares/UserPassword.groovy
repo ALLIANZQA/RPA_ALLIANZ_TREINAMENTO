@@ -38,9 +38,14 @@ public class UserPassword{
 	 */
 	public static getUsuarioSenha(String nomeRpa){
 
-
+		System.out.println(" nomeRpa ["+nomeRpa+"]");
 
 		switch (nomeRpa) {
+			case 'GestorOperacoes':
+				dominio = returnDom(1);
+				email = returnEML(1);
+				senha = returnPwrd(10);
+				break;
 			case 'Agendamento':
 				user = returnUser(1)
 				senha = returnPwrd(1)
@@ -120,7 +125,6 @@ public class UserPassword{
 				user = returnUser(3)
 				senha = returnPwrd(3)
 				break;
-
 			case 'SinistroDash':
 				user = returnUser(7)
 				senha = returnPwrd(7)
@@ -473,10 +477,13 @@ public class UserPassword{
 				user = returnUser(3)
 				senha = returnPwrd(3)
 				break;
-			case 'GestorOperacoes':
-				dominio = returnDom(1);
-				email = returnEML(1);
-				senha = returnPwrd(11);
+			case 'EntradaManualResidenciaPRD':
+				user = returnUser(3)
+				senha = returnPwrd(3)
+				break;
+			case 'EntradaManualResidenciaINT':
+				user = returnUser(3)
+				senha = returnPwrd(3)
 				break;
 			case 'CotacaoRenovacaoInternaPRD':
 				user = returnUser(3)
@@ -486,7 +493,6 @@ public class UserPassword{
 				user = returnUser(3)
 				senha = returnPwrd(3)
 				break;
-
 			case 'GestaoReclamacaoPRD':
 				user = returnUser(3)
 				senha = returnPwrd(3)
@@ -495,7 +501,6 @@ public class UserPassword{
 				user = returnUser(3)
 				senha = returnPwrd(3)
 				break;
-
 			case 'GestaoReclamacaoAutomaticoPRD':
 				user = returnUser(3)
 				senha = returnPwrd(3)
@@ -504,16 +509,14 @@ public class UserPassword{
 				user = returnUser(3)
 				senha = returnPwrd(3)
 				break;
-
 			case 'GestaoVerificacoesAtribuicaoManPRD':
-				user = returnUser(4)
-				senha = returnPwrd(4)
+				user = returnUser(3)
+				senha = returnPwrd(3)
 				break;
 			case 'GestaoVerificacoesAtribuicaoManINT':
 				user = returnUser(4)
 				senha = returnPwrd(4)
 				break;
-
 			case 'EndossoClausulasPRD':
 				user = returnUser(3)
 				senha = returnPwrd(3)
@@ -522,7 +525,6 @@ public class UserPassword{
 				user = returnUser(3)
 				senha = returnPwrd(3)
 				break;
-
 			case 'RessarcimentoPRD':
 				user = returnUser(4)
 				senha = returnPwrd(4)
@@ -563,7 +565,6 @@ public class UserPassword{
 				user = returnUser(3)
 				senha = returnPwrd(3)
 				break;
-
 			case 'ConfereEmpenhoRamosPRD':
 				user = returnUser(3)
 				senha = returnPwrd(3)
@@ -571,6 +572,18 @@ public class UserPassword{
 			case 'ConfereEmpenhoRamosINT':
 				user = returnUser(3)
 				senha = returnPwrd(3)
+				break;
+			case 'EmissaoResidenciaPRD':
+				user = returnUser(10)
+				senha = returnPwrd(10)
+				break;
+			case 'EmissaoResidenciaINT':
+				user = returnUser(10)
+				senha = returnPwrd(10)
+				break;
+			case 'ForceTicket':
+				user = returnUser(11)
+				senha = returnPwrd(11)
 				break;
 		}
 	}
@@ -581,7 +594,7 @@ public class UserPassword{
 	 * @return
 	 */
 	public static returnUser(int id){
-		String [] list = new String[11];
+		String [] list = new String[12];
 		Properties props = new Properties();
 		FileInputStream fis = new FileInputStream(pathpropertiesUser);
 		props.load(fis);
@@ -595,6 +608,7 @@ public class UserPassword{
 		list[8]=props.getProperty("8")
 		list[9]=props.getProperty("9")
 		list[10]=props.getProperty("10")
+		list[11]=props.getProperty("11")
 
 		return list[id].toString();
 	}
@@ -605,7 +619,7 @@ public class UserPassword{
 	 * @return
 	 */
 	public static returnPwrd(int id){
-		String [] list = new String[11];
+		String [] list = new String[12];
 		Properties props = new Properties();
 		FileInputStream fis = new FileInputStream(pathpropertiesPwd);
 		props.load(fis);
@@ -619,11 +633,32 @@ public class UserPassword{
 		list[8]=props.getProperty("8")
 		list[9]=props.getProperty("9")
 		list[10]=props.getProperty("10")
+		list[11]=props.getProperty("11")
 
 		return list[id].toString();
 	}
 
+	/**
+	 * @author T_DCDias
+	 * @param id
+	 * @return
+	 */
+	public static returnEML(int id){
+		Map<Integer, String> pwrd = new HashMap<Integer, String>()
+		pwrd.put(1, 'andre.antunes@allianz.com.br' )
+		return pwrd.get(id);
+	}
 
+	/**
+	 * @author T_DCDias
+	 * @param id
+	 * @return
+	 */
+	public static returnDom(int id){
+		Map<Integer, String> pwrd = new HashMap<Integer, String>()
+		pwrd.put(1, 'Allianzflow' )
+		return pwrd.get(id);
+	}
 
 
 	public static java.lang.Object getUser() {

@@ -48,7 +48,6 @@ public class emailDinamico extends rpaCommands {
 		try{
 			//	lerConfiguraçõesAuth(authPathConfigEmail)
 			lerConfiguraçõesAuthProp(authPathConfigEmailProp)
-			System.out.println(user+" "+pwdsender+" "+host+" "+porta)
 			
 			List<String> anexos = new ArrayList<>();
 			anexos[0] = path

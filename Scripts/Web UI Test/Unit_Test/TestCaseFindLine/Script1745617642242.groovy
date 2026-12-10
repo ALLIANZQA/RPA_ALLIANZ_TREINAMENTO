@@ -20,21 +20,69 @@ import internal.GlobalVariable as GlobalVariable
 
 import auto.ReentradaPropostaAutoFuncionalidades;
 import auxiliares.leitorPdf;
-String filepath = "C:\\Users\\Public\\RPA_ALLIANZ\\Data Files\\Auto\\ReentradaPropostaAuto\\Arquivos\\"
+
+import java.io.File
+import java.util.List
+
+import auxiliares.leitorPdf;
+import auxiliares.StringFormatter;
+import rpacommands.rpaCommands;
+
+
+
+ //String s = "APPLICATION.PAGE.PDADOSRISCORESIDIGIT : 2013-RESIDÊNCIA [823052210]";
+
+
+ //System.out.println("RESULTADO : "+ StringFormatter.pointStopWord(s, 0) )
+
+
+
+//String filepath = "C:\\Users\\Alz_sup54955\\Downloads\\"
 //String arquivo = "389216282 Cotação Fabio Goes"
 
 //String filepath = "\\Ntxnas1.intrallianz.es\\brasil\\DIRETORIAS\\DIR EXE OPERACOES\\DIR TI\\SUPERINT DESENV PRODUTOS\\RPA\\Denilson\\"
-String arquivo = "PDF da cotação-Modelo1 1 Sergio"
+//String arquivo = "54a29c6b-cded-427d-b6cb-516371d14caf-PDF da cotação"
 
 
-String texto1 = "[13] [Vigência: das 24H de 25/03/2025 às 24H de 25/03/2026 Nº da Apólice: ]"
+//String texto1 = "[13] [Vigência: das 24H de 25/03/2025 às 24H de 25/03/2026 Nº da Apólice: ]"
 
 ArrayList<ArrayList<String>> cotacoes = new ArrayList<ArrayList<String>>();
-cotacoes.add(leitorPdf.pdfReaderNPagesList(filepath+arquivo+".pdf"));
+//cotacoes.add(leitorPdf.pdfReaderNPagesList(filepath+arquivo+".pdf"));
 
 
+cotacoes.add(leitorPdf.pdfReaderNPagesList("C:\\Users\\Alz_sup54955\\Downloads\\54a29c6b-cded-427d-b6cb-516371d14caf-PDF da cotação.pdf"));
 
-pegaCotacao(cotacoes)
+//pegaCotacao(cotacoes)
+
+List<String> linha = new ArrayList<String>()
+
+linha = pegaCotacaoResidencia(cotacoes)
+
+//System.out.println(linha.size())
+
+//String txt = retornaLinha(linha, "Cotação")
+
+//System.out.println(txt)
+
+
+System.out.println( StringFormatter.startWhitch(retornaLinha(linha, "Total"), "Total") )
+
+System.out.println( StringFormatter.retornaProximaLinha(linha,"Preço por Cobertura") )
+
+ 
+public static List<String> pegaCotacaoResidencia(ArrayList<ArrayList<String>> cotacoes){
+	List<String> linha = new ArrayList<String>()
+	for(int i = 0; i<cotacoes.size();i++ ){
+		int l = i+1;
+		System.out.println("\nList: "+l+" **************************************************************************\n")
+		for(int j = 0; j<cotacoes.get(i).size();j++){
+				   System.out.println("["+j+"] - ["+cotacoes[i][j].toString()+"]");
+				   linha.add(cotacoes[i][j].toString());
+		}
+	}
+	return linha;
+}
+
 
 public static List<String> pegaCotacao(ArrayList<ArrayList<String>> cotacoes){
 	List<String> linha = new ArrayList<String>()
@@ -55,30 +103,50 @@ public static List<String> pegaCotacao(ArrayList<ArrayList<String>> cotacoes){
 }
 
 
-List<String> linha = new ArrayList<String>()
-
-linha = pegaCotacao(cotacoes)
 
 
+//linha = pegaCotacaoResidencia(cotacoes)
 
 
 
-buscaComAntecessor(linha, "SUAS INFORMAÇÕES", "Nome:")
 
-buscaComAntecessor(linha, "INFORMAÇÕES DO SEU SEGURO", "Vigência:")
+
+//buscaComAntecessor(linha, "Página 2 de 5 Nº", "Cotação:")
+
+//buscaComAntecessor(linha, "INFORMAÇÕES DO SEU SEGURO", "Vigência:")
+
+
+public static String retornaLinha(List<String> linha, String path ){
+	System.out.println("BUSCA POR LINHA \n")
+	String texto;
+	for(int i = 0;i< linha.size();i++){
+		if(linha.get(i).contains(path)){
+		   // System.out.println("["+i+"] ["+linha.get(i)+"]")
+		   texto = linha.get(i);
+		   break;
+		  }
+	}
+	return texto;
+}
+
 
 public static String buscaComAntecessor(List<String> linha, String antecessor, String path ){
 	System.out.println("BUSCA COM ANTECESSOR \n")
 	String texto;
 	for(int i = 0;i< linha.size();i++){
-		   if(linha.get(i).contains(antecessor)){
-			  int next = i+1; 
-			  if(linha.get(next).contains(path)){
-		         System.out.println("["+next+"] ["+linha.get(next)+"]")
-				 texto = linha.get(next);
-			  break;
-			  }
-		  }
+		
+		System.out.println("["+i+"] ["+linha[i] +"]")
+		if(linha.get(i).contains(antecessor)){
+			int next = i+1;
+			if(linha.get(next).contains(path)){
+				 System.out.println("["+next+"] ["+linha.get(next)+"]")
+			 texto = linha.get(next);
+			break;
+			}
+		   }
+		
+		   
+		   
 	}
 	return texto;
 }

@@ -11,15 +11,15 @@
    <rerunFailedTestCasesOnly>false</rerunFailedTestCasesOnly>
    <testSuiteGuid>da5069b3-9dd3-4fd0-9e51-0a2faf4e3719</testSuiteGuid>
    <testCaseLink>
-      <guid>8bf68100-8e8b-4d8b-a108-69522622ec0c</guid>
+      <guid>d866f2e9-603f-40ab-9d2c-2c8e20ce5576</guid>
       <isReuseDriver>false</isReuseDriver>
       <isRun>true</isRun>
-      <testCaseId>Test Cases/Web UI Test/Sinistros/Ressarcimento</testCaseId>
+      <testCaseId>Test Cases/Web UI Test/Backoffce/DesbloqueioPropostaAgroFielDepositario</testCaseId>
    </testCaseLink>
    <testCaseLink>
-      <guid>d5b74657-37dd-48df-996b-8055855cae08</guid>
+      <guid>84ecc29f-76e0-405e-a4f4-06c288ac0f8b</guid>
       <isReuseDriver>false</isReuseDriver>
       <isRun>true</isRun>
-      <testCaseId>Test Cases/Web UI Test/Marketing/GestaoReclamacaoAutomatico</testCaseId>
+      <testCaseId>Test Cases/Web UI Test/Backoffce/EnvioPendenciaGOInspecao</testCaseId>
    </testCaseLink>
 </TestSuiteEntity>

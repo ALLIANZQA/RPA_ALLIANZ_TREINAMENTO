@@ -37,8 +37,8 @@ import auxiliares.GetHost;
 import auxiliares.CurrencyMonetary;
 
 public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
-	
-	
+
+
 	private static TestData data
 	private static TestData dataOperacao
 	private static TestData dataOperacaoSinistros
@@ -48,6 +48,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 	private static String alerta
 	private static String alertaItem
 	private static int cellCheck = 40;
+	private static int cellCheckSinistro = 43;
 	private static Instant start;
 	private static Instant end;
 	private static Duration timeLapnse;
@@ -59,7 +60,9 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 	private static String operacao;
 	private static tipoSeguro="Renovação Interna com sinistro";
 	private static boolean erroTela = false;
-		
+	protected static List<WebElement> listOfSinistryElements;
+	protected static List<WebElement> listLineOfSinistryElements;
+
 	/**
 	 * @author be54955
 	 * @param aba
@@ -75,7 +78,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		initDataFilesListaSinistros();
 		fluxoCompletoCotacaoRenovacaoInterna(aba,a);
 		reprocessaFalhas(aba,a);
-		
+
 		FileInput.atualizaLog(Instant.now().toString(), pathFile)
 		List<String> times = rpaCommands.convertToInstant(pathFile);
 		String dataInicio = times[0];
@@ -84,11 +87,11 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		String dataFinal = ExtractDates.dataAtual();
 		String horaFinal =  ExtractDates.horaAtualizada();
 		try{
-		   enviaEmailCotacaoRenovacaoInterna(aba, timeLapnse, dataInicio, dataFinal, horaInicial, horaFinal );
+			enviaEmailCotacaoRenovacaoInterna(aba, timeLapnse, dataInicio, dataFinal, horaInicial, horaFinal );
 		} catch (Exception e){
 		}
 	}
-	
+
 	/**
 	 * @author be54955
 	 * @param aba
@@ -102,28 +105,229 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 			reprocessaFalhas(aba,a)
 		}
 	}
-	
+
 	/**
 	 * @author be54955
 	 * @param aba
 	 * @return
 	 */
 	public static fluxoCompletoCotacaoRenovacaoInterna(String aba,String a){
-		
-		fluxoSinistro(aba,a);
-		fluxoRenovacao(aba,a);
-	
+		System.out.println();
+		try{
+			if(validaDados(cellCheck)){
+				init(aba,a);
+				fluxoSinistro(aba,a);
+				initDataFiles();
+				initDataFilesListaSinistros();
+				fluxoRenovacao(aba,a);
+			} else {
+				System.err.println('Não existem dados para processar')
+			}
+		} catch (Exception e){}
 	}
-	
+
+	/**
+	 * @author ALZ_SUP54955
+	 * @param aba
+	 * @param a
+	 */
 	public static void fluxoSinistro(String aba,String a){
-		
+		System.out.println();
+		try{
+			if(validaDados(cellCheckSinistro)){
+				//	init(aba,a);
+				WebUI.delay(5);
+				System.out.println()
+				MenuMatriz.consultasEstatisticas();
+				WebUI.delay(2);
+				MenuMatriz.subMenuNome('a','Consultas Gerais')
+				for(int i = 1; i <= data.getRowNumbers(); i++) {
+					int j =  i - 1
+					enviado = true;
+					if (data.getValue(cellCheckSinistro, i).equals('Processar')) {
+						List<String> registros = new ArrayList<>();
+						lista( registros , i)
+						System.out.println();
+						registraSinistros(registros[0], registros[2], j)
+						WebUI.delay(2);
+						selecionaItemLista("Nova Consulta", '//*[@id="divAppNaviLeftLateralAreaFull"]', 'div');
+					}
+				}
+			} else {
+				System.err.println('Não existem dados para processar')
+			}
+		} catch (Exception e){}
+		WebUI.closeBrowser();
 	}
-	
+
+	/**
+	 * @author ALZ_SUP54955
+	 * @param apolice
+	 * @param item
+	 * @param bonus
+	 * @param dtInicio
+	 * @param dtFim
+	 * @return
+	 */
+	public static String registraSinistros(String proposta, String item, int linha){
+		String aba="Sinistros";
+		System.out.println("["+proposta+"] ["+item+"] ["+linha+"]" );
+		System.out.println("["+aba+"] ["+path+"]" );
+		//	MenuMatriz.subMenuNome('a','Consultas Gerais')
+		System.out.println()
+		alteraJanejaGenerica(1, 5)
+		//	WebUI.delay(5);
+		alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
+		System.out.println("Alerta ["+alerta+"]")
+		if(!alertListBlocList(alerta)){
+			tela = recuperaValor( '//*[@id="1"]/div[1]/span', 'innerText', 0)
+			if(tela.equals("Consultas Gerais")){
+				//Nº Operação
+				preencheXpath('//*[@id="apolice"]', proposta, 0);
+				//Nº Operação
+				preencheXpath('//*[@id="aplica"]', item, 0);
+				//Operatuva
+				selecionaItemLista("Pesquisar", '//*[@id="divAppContent"]/table/tbody/tr[1]/td/table/tbody/tr[2]/td/table/tbody/tr/td', 'div');
+				WebUI.delay(5);
+				selecionaItemLista("Lista Sinistros", '//*[@id="divAppNaviLeftLateralAreaFull"]', 'div');
+				String tag ="tr";
+				String xpath='//*[@id="tableSinistros_tbody"]'
+				listLineOfSinistryElements = listaDeElementos(xpath, tag)
+				System.out.println("NUNBER OF LINES ["+listLineOfSinistryElements.size()+"]")
+				boolean exec=true;
+				for(int i = 0; i < listLineOfSinistryElements.size(); i++){
+					System.out.println("LINE ["+i+"] OF ["+listLineOfSinistryElements.size()+"] ["+listLineOfSinistryElements.get(i).getText()+"]")
+					if(listLineOfSinistryElements.get(i).getText().equals("Não existem dados")){
+						exec = false;
+					}
+				}
+
+				if(exec){
+					for(int i = 0; i < listLineOfSinistryElements.size(); i++){
+						System.out.println("LINE ["+i+"] OF ["+listLineOfSinistryElements.size()+"]")
+						registraSinistro(i, proposta, item, aba, linha)
+					}
+				} else {
+					try{
+						int l = auxiliares.WriteExcelFactory.retornaIndexLinhaVazia(path, 1);
+						auxiliares.WriteExcelFactory.updateSheetLineWorkbook("",l, path,proposta,1, aba);
+						auxiliares.WriteExcelFactory.updateSheetLineWorkbook("",l, path,item,2, aba);
+						auxiliares.WriteExcelFactory.updateSheetLineWorkbook("",l, path, "Sem sinistro" ,3, aba);
+						auxiliares.WriteExcelFactory.updateSheetLine("", linha, path, "Processado", 42, "CotacaoRenovacaoInterna");
+					} catch (Exception e){}
+				}
+				System.out.println()
+			} else {
+				fecharJanelaAtual(1)
+				alteraJanejaGenerica(0, 0)
+				alerta = "Alerta: Consultas Gerais - Não apresentada";
+				enviado = false;
+			}
+		} else {
+			fecharJanelaAtual(1)
+			alteraJanejaGenerica(0, 0)
+			enviado = false;
+		}
+	}
+
+	/**
+	 * @author ALZ_SUP54955
+	 * @param linha
+	 * @param proposta
+	 * @param item
+	 * @param aba
+	 * @param linhaAbaprinc
+	 */
+	public static void registraSinistro(int linha, String proposta, String item, String aba, int linhaAbaprinc){
+		System.out.println()
+		clicarEmElementoDaTela('//*[@id="-809"]/div[1]/span', 0);
+		int l = auxiliares.WriteExcelFactory.retornaIndexLinhaVazia(path, 1);
+		System.out.println("Linha ["+linha+"]")
+		String causa;
+		String sinistro;
+		String tag ="tr";
+		String xpath='//*[@id="tableSinistros_tbody"]'
+		//Nº Operação
+		preencheXpath('//*[@id="apolice"]', proposta, 0);
+		//Nº Operação
+		preencheXpath('//*[@id="aplica"]', item, 0);
+		//Operatuva
+		selecionaItemLista("Pesquisar", '//*[@id="divAppContent"]/table/tbody/tr[1]/td/table/tbody/tr[2]/td/table/tbody/tr/td', 'div');
+		WebUI.delay(5);
+		selecionaItemLista("Lista Sinistros", '//*[@id="divAppNaviLeftLateralAreaFull"]', 'div');
+
+		listOfSinistryElements = listaDeElementos(xpath, tag)
+
+		for(int i = 0; i < listOfSinistryElements.size(); i++){
+			if(i==linha){
+				System.out.println("Line ["+i+"] - ["+listOfSinistryElements.get(linha).getText()+"]" )
+				System.out.println("LINHA ["+l+"]")
+				String[] s = listOfSinistryElements .get(linha).getText().split(" ");
+				for(int j=0;j<s.size();j++){
+					System.out.println("Colunm ["+j+"] - ["+s[j]+"]");
+					sinistro = s[j];
+					break;
+				}
+
+				listOfSinistryElements.get(linha).click()
+				WebUI.delay(5);
+				causa = recuperaValor('//*[@id="familiaCausa"]' , 'value', 0)
+				WebUI.delay(2);
+				clicarEmElementoDaTela('//*[@id="polizaAplica_apolice"]', 0);
+				WebUI.delay(2);
+				clicarEmElementoDaTela('//*[@id="54"]/div[1]/span', 0);
+				WebUI.delay(5);
+				try{
+					auxiliares.WriteExcelFactory.updateSheetLineWorkbook("",l, path,proposta,1, aba);
+					auxiliares.WriteExcelFactory.updateSheetLineWorkbook("",l, path,item,2, aba);
+					auxiliares.WriteExcelFactory.updateSheetLineWorkbook("",l, path,sinistro,3, aba);
+					auxiliares.WriteExcelFactory.updateSheetLineWorkbook("",l, path, ajusteCobertura(causa) ,4, aba);
+				} catch (Exception e){}
+				l=l+1;
+			}
+			System.out.println()
+		}
+		try{
+			auxiliares.WriteExcelFactory.updateSheetLine("", linhaAbaprinc, path, "Processado", 42, "CotacaoRenovacaoInterna");
+		} catch (Exception e){}
+	}
+
+	/**
+	 * @author ALZ_SUP54955
+	 * @param c
+	 * @return
+	 */
+	public static String ajusteCobertura(String c){
+		System.err.println("\nalertListBloc ["+c+"]")
+		String  txt;
+		if(c.length()>4){
+			List<String> listOfAlerts = new ArrayList<String>()
+			listOfAlerts.add("Assistência")
+			for(int i = 0; i < listOfAlerts.size(); i++){
+				System.err.println("["+i+"] ["+listOfAlerts[i]+"]")
+				if(c.contains(listOfAlerts[i])){
+					System.err.println("FOUND COB ["+i+"] ["+listOfAlerts[i]+"]")
+					txt = "Assistência 24 hs";
+					break
+				} else {
+					txt=c;
+				}
+			}
+		}
+		System.out.println("\nAlert ["+txt+"]")
+		return  txt;
+	}
+
+	/**
+	 * @author ALZ_SUP54955
+	 * @param aba
+	 * @param a
+	 */
 	public static void fluxoRenovacao(String aba,String a){
 		System.out.println();
 		try{
 			if(validaDados(cellCheck)){
-			init(aba,a);
+				init(aba,a);
 				for(int i = 1; i <= data.getRowNumbers(); i++) {
 					int j =  i - 1
 					enviado = true;
@@ -133,15 +337,15 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 						System.out.println();
 						regrasDeSinistros(registros[0], registros[2], registros[15], registros[5], registros[6]);
 						System.out.println(regrasDeCoberturasDeGastosDefesa(registros[37], registros[27], registros[28]));
-						
+
 						if(renovacaointerna(registros,aba,a)) {
 							if(!erroTela){
-						 //     salvarEvidencias(aba, registros[1])
+								//     salvarEvidencias(aba, registros[1]) NÃO USAR
 							}
 						} else {
-						   if(!erroTela){
-							   salvarEvidenciasErro(aba, registros[1])
-						   }
+							if(!erroTela){
+								salvarEvidenciasErro(aba, registros[1])
+							}
 						}
 						initDataFiles()
 					}
@@ -152,8 +356,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		} catch (Exception e){}
 		WebUI.closeBrowser();
 	}
-	
-	
+
 	/**
 	 * @author ALZ_SUP54955
 	 * @param apolice
@@ -166,49 +369,55 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 	public static String regrasDeSinistros(String apolice, String item, String bonus, String dtInicio, String dtFim ){
 		System.out.println("["+apolice+"] ["+item+"] ["+bonus+"] ["+dtInicio+"] ["+dtFim+"]" );
 		String valorFinalBonus;
-		//boolean b = existeSinistros(apolice,item);
-		//System.out.println("Existe sinistro ["+b+"]")
 		if(existeSinistros(apolice,item)){
-			
+
 			if(Integer.valueOf(bonus)>0){
-		       int s = 0
-		       for(int i = 1; i <= dataOperacaoSinistros.getRowNumbers(); i++) {
-				   List<String>sinistros = new ArrayList<>();
-				   listaSinistros(sinistros , i)
-				   if(sinistros[1].toString().equals(apolice) && sinistros[2].toString().equals(item) && listaSinistros(sinistros[13].toString().trim()).equals(true) ){
-				     s++;  
-			       }
-		       }
-		       System.out.println("\nSINISTROS ["+s+"]");
-			   System.out.println("\nBONUS ["+bonus+"]");
-		       int novoBonus = Integer.valueOf(bonus) - s;
-		       valorFinalBonus = Integer.toString(novoBonus);
-		    } else {
-		      valorFinalBonus = bonus;
-		    }
-		    System.out.println("\nLISTA DE SINISTROS - VALOR DE BONUS ATUALIZADO DE ["+bonus+"] PARA ["+valorFinalBonus+"]");
-			
-		} else {
-		
-		  if( ExtractDates.difDiasDatas(dtInicio, dtFim) > 334 ){
-			  int valorBonus = Integer.parseInt(bonus);
-			  System.out.println("Classe de bonus: ["+valorBonus+"]");
-			  if(valorBonus==10){
+				int s = 0
+				for(int i = 1; i <= dataOperacaoSinistros.getRowNumbers(); i++) {
+					List<String>sinistros = new ArrayList<>();
+					listaSinistros(sinistros , i)
+					if(sinistros[0].toString().equals(apolice) && sinistros[1].toString().equals(item) && listaSinistrosCausa(sinistros[3].toString()).equals(false) ){
+						s++;
+					}
+				}
+				System.out.println("\nSINISTROS ["+s+"]");
+				System.out.println("\nBONUS ["+bonus+"]");
+				int novoBonus = Integer.valueOf(bonus) - s;
+				valorFinalBonus = Integer.toString(novoBonus);
+			} else {
 				valorFinalBonus = bonus;
-			  } else {
-			    int novoBonus = valorBonus+1;
-			    valorFinalBonus = String.valueOf(novoBonus);
-			  }
-		  } else {
-		  valorFinalBonus = bonus;
+			}
+			System.out.println("\nLISTA DE SINISTROS - VALOR DE BONUS ATUALIZADO DE ["+bonus+"] PARA ["+valorFinalBonus+"]");
+		} else {
+			if( ExtractDates.difDiasDatas(dtInicio, dtFim) > 334 ){
+				int valorBonus = Integer.parseInt(bonus);
+				System.out.println("Classe de bonus: ["+valorBonus+"]");
+				if(valorBonus==10){
+					valorFinalBonus = bonus;
+				} else {
+					int novoBonus = valorBonus+1;
+					valorFinalBonus = String.valueOf(novoBonus);
+				}
+			} else {
+				valorFinalBonus = bonus;
+			}
+			System.out.println("\nPRAZO MINIMO DE VIGÊNCIA - VALOR DE BONUS ATUALIZADO DE ["+bonus+"] PARA ["+valorFinalBonus+"]");
 		}
-		  System.out.println("\nPRAZO MINIMO DE VIGÊNCIA - VALOR DE BONUS ATUALIZADO DE ["+bonus+"] PARA ["+valorFinalBonus+"]");
-		}
-		System.out.println("["+valorFinalBonus+"]")
-		return  valorFinalBonus; 
+		System.out.println("VALOR CLASSE DE MONUS CALCULADO ["+valorFinalBonus+"] VALOR ANTERIOR ["+bonus+"]")
+		return  valorFinalBonus;
 	}
 
-	
+
+
+
+
+	/**
+	 * @author ALZ_SUP54955
+	 * @param c
+	 * @param rcfdm
+	 * @param rcfdc
+	 * @return
+	 */
 	public static String regrasDeCoberturasDeGastosDefesa(String c, String rcfdm, String rcfdc){
 		String valor;
 		int n = Integer.parseInt(c);
@@ -217,7 +426,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		if(n==0 && dm>0 && dc>0 ){
 			valor = "10000";
 		} else {
-		  valor = c;
+			valor = c;
 		}
 		return valor;
 	}
@@ -226,14 +435,14 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 	 * @param sinistro
 	 * @return
 	 */
-	public static boolean listaSinistros(String sinistro){
+	public static boolean listaSinistrosCausa(String sinistro){
 		boolean r = false
 		List<String> listOfAlerts = new ArrayList<String>()
-		listOfAlerts.add("Assistência")
+		listOfAlerts.add("Assistência 24 hs")
 		listOfAlerts.add("Vidros")
 		System.out.println("Alert -["+sinistro+"]-")
 		for(int i = 0; i < listOfAlerts.size(); i++){
-			System.err.println("["+i+"] ["+listOfAlerts[i]+"]")
+			System.out.println("["+i+"] ["+listOfAlerts[i]+"]")
 			if(listOfAlerts[i].contains(sinistro.toString())){
 				r = true
 				break
@@ -241,8 +450,8 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		}
 		System.out.println("\nAlert ["+r+"]")
 		return  r
-	}	
-	
+	}
+
 	/**
 	 * @author ALZ_SUP54955
 	 * @param apolice
@@ -250,19 +459,88 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 	 * @return
 	 */
 	public static boolean existeSinistros(String apolice, String item){
+		System.out.println("Sinistros ["+dataOperacaoSinistros.getRowNumbers()+"]")
 		boolean  s = false;
-		for(int i = 1; i <= dataOperacaoSinistros.getRowNumbers(); i++) {
+		int totalSinistros = 0;
+		int totalSinistrosCausa = 0;
+		boolean semSinistro=false;
+
+		for(int z = 1; z <= dataOperacaoSinistros.getRowNumbers(); z++) {
+			List<String>sinistros = new ArrayList<>();
+			listaSinistros(sinistros , z)
+			if(sinistros[0].toString().equals(apolice) && sinistros[1].toString().equals(item) && sinistros[2].toString().equals("Sem sinistro")){
+				semSinistro=true;
+			}
+		}
+
+		if(semSinistro.equals(false)){
+			for(int x = 1; x <= dataOperacaoSinistros.getRowNumbers(); x++) {
 				List<String>sinistros = new ArrayList<>();
-				listaSinistros(sinistros , i)
-				if(sinistros[1].toString().equals(apolice) && sinistros[2].toString().equals(item)){
-					s = true;
-					break;
+				listaSinistros(sinistros , x)
+				if(sinistros[0].toString().equals(apolice) && sinistros[1].toString().equals(item) && listaSinistrosCausa(sinistros[3].toString()).equals(false)){
+					totalSinistros=totalSinistros+1;
 				}
+			}
+			System.out.println("Sinistros por apolice/item ["+totalSinistros+"]")
+			for(int y = 1; y <= dataOperacaoSinistros.getRowNumbers(); y++) {
+				List<String>sinistros = new ArrayList<>();
+				listaSinistros(sinistros , y)
+				if(sinistros[0].toString().equals(apolice) && sinistros[1].toString().equals(item) && listaSinistrosCausa(sinistros[3].toString()).equals(true)){
+					totalSinistrosCausa=totalSinistrosCausa+1;
+				}
+			}
+			System.out.println("Sinistros por apolice/item causa ["+totalSinistrosCausa+"]")
+			if(totalSinistrosCausa==0 || totalSinistrosCausa>0){
+				s=false;
+			}
+			if(totalSinistros>0){
+				s=true;
+			}
+		}
+
+		System.out.println("Existe sinistro ["+s+"]")
+
+		for(int i = 1; i <= dataOperacaoSinistros.getRowNumbers(); i++) {
+			List<String>sinistros = new ArrayList<>();
+			listaSinistros(sinistros , i)
+			System.out.println("Apolice ["+sinistros[0].toString()+"] Item ["+sinistros[1].toString()+"] Sinistro ["+sinistros[2].toString()+"] TEM CAUSA PARA IGNORAR ["+listaSinistrosCausa(sinistros[3].toString())+"]")
+			if(sinistros[0].toString().equals(apolice) && sinistros[1].toString().equals(item) && sinistros[2].toString().equals("Sem sinistro") || sinistros[0].toString().equals(apolice) && sinistros[1].toString().equals(item) && listaSinistrosCausa(sinistros[3].toString()).equals(true)){
+				//		s = false;
+				break;
+			} else {
+				if(sinistros[0].toString().equals(apolice) && sinistros[1].toString().equals(item)){
+					s = true;
+					//			  break;
+				}
+			}
 		}
 		System.out.println("Existe sinistro ["+s+"]")
 		return s;
 	}
-	
+
+	/**
+	 * @author ALZ_SUP54955
+	 * @param apolice
+	 * @param item
+	 * @return
+	 */
+	public static boolean causasParaDesconsiderarClasseDeBonus(String apolice, String item){
+		System.out.println("Sinistros/Causa ["+dataOperacaoSinistros.getRowNumbers()+"] Apolice ["+apolice+"] Item ["+item+"]")
+		boolean  s = false;
+		for(int i = 1; i <= dataOperacaoSinistros.getRowNumbers(); i++) {
+			List<String>sinistros = new ArrayList<>();
+			listaSinistros(sinistros , i)
+			if(sinistros[0].toString().equals(apolice) && sinistros[1].toString().equals(item)){
+				if( listaSinistrosCausa (sinistros[3].toString() )){
+					s = true;
+					break;
+				}
+			}
+		}
+		System.out.println("Existe causa no sinistro ["+s+"]")
+		return s;
+	}
+
 	/**
 	 * @author Alz_sup54955
 	 * @param aba
@@ -277,10 +555,10 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 					auxiliares.WriteExcelFactory.updateSheetLine("", j, path, "Processado", 39, aba);
 				}
 			}
-			
+
 		} catch (Exception e){}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param aba
@@ -300,13 +578,13 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 					auxiliares.WriteExcelFactory.updateSheetLine("", j, path, alerta, 41, aba);
 					auxiliares.WriteExcelFactory.updateSheetLine("", j, path, operacao, 40, aba);
 					auxiliares.WriteExcelFactory.updateSheetLine("", j, path, "Processado", 39, aba);
-		//			auxiliares.WriteExcelFactory.updateSheetLine("", j, path, bonus, 38, aba);
+					//			auxiliares.WriteExcelFactory.updateSheetLine("", j, path, bonus, 38, aba);
 					break;
 				}
 			}
 		} catch (Exception e){}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param aba
@@ -320,7 +598,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 			auxiliares.WriteExcelFactory.updateSheetLine("", j, path, bonus, 38, aba);
 		} catch (Exception e){}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param aba
@@ -338,10 +616,10 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 					auxiliares.WriteExcelFactory.updateSheetLine("", j, path, "Alerta: "+alerta, 41, aba);
 				}
 			}
-			
+
 		} catch (Exception e){}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param registros
@@ -350,68 +628,88 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 	 * @return
 	 */
 	public static boolean renovacaointerna(List<String> registros, String aba, String a){
-	 System.out.println()
-	 boolean b = false;
-	 if(retornaExistenciaDeItem(registros[1])){
-		WebUI.delay(5);
 		System.out.println()
-		MenuMatriz.producaoSinistro()
-		MenuMatriz.subMenuNome('a','Produção')
-		System.out.println()
-		menuProducao(registros)
-		dadosBasicos(registros)
-		applicationPageDadosApolFrota(registros)
-		enviado = itensDelFrota(registros,aba)
-		System.out.println()
-		if(enviado){
-		   if(!erroTela){
-		      fluxoCompletoCotacaoRenovacaoInternaOperacaoRecursivo(aba,a,registros[1])
-		      try{
-			      ajusteAlerta(registros[1])
-		      }catch (Exception e){}
-		 
-		      try{
-			     alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
-			     System.out.println("Alerta ["+alerta+"]")
-			     if(alertListContinueList(alerta)){
-				    String telaEsperada="COBERTURAS";
-				    tela = StringFormatter.stopString(recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0),":");
-				    identificaTela(tela, telaEsperada)
-			     } else {
-			       //Avançar
-			        clicarEmElementoDaTela('//*[@id="o_6"]', 3);
-			     }
-		      } catch (Exception e){}
-		   }
+		boolean b = false;
+		if(retornaExistenciaDeItem(registros[1])){
+			WebUI.delay(5);
+			System.out.println()
+
+			MenuMatriz.consultasEstatisticas();
+			WebUI.delay(15);
+			MenuMatriz.subMenuNome('a','Consultas Gerais')
+			alteraJanejaGenerica(1, 10)
+			//Nº Operação
+			preencheXpath('//*[@id="apolice"]', registros[0], 0);
+			//Operatuva
+			selecionaItemLista("Pesquisar", '//*[@id="divAppContent"]/table/tbody/tr[1]/td/table/tbody/tr[2]/td/table/tbody/tr/td', 'div');
+			WebUI.delay(10);
+			//Menu
+			selecionaItemLista("Dados Risco", '//*[@id="tableOptMenu_"]', 'td');
+			WebUI.delay(10);
+			registros[43] = recuperaValor('//*[@id="tipoDeTransporte"]', 'value', 0).toString().trim();
+			registros[44] = recuperaValor('//*[@id="dadosInformacoesQARContent"]/table/tbody/tr[2]/td/table/tbody/tr/td[2]/table/tbody', 'textContent', 0).toString().trim();
+			registros[45] = recuperaValor('//*[@id="cargasTransportadasLista_0_1"]', 'textContent', 0).toString().trim();
+			System.out.println("["+registros[43]+"]\n["+registros[44]+"]\n["+registros[45]+"]")
+			//Fechar
+			clicarEmElementoDaTela('//*[@id="o_6"]', 0);
+			alteraJanejaGenerica(0, 5)
+			MenuMatriz.producaoSinistro()
+			MenuMatriz.subMenuNome('a','Produção')
+			System.out.println()
+			menuProducao(registros)
+			dadosBasicos(registros)
+			applicationPageDadosApolFrota(registros)
+			enviado = itensDelFrota(registros,aba)
+			System.out.println()
+			if(enviado){
+				if(!erroTela){
+					fluxoCompletoCotacaoRenovacaoInternaOperacaoRecursivo(aba,a,registros[1])
+					try{
+						ajusteAlerta(registros[1])
+					}catch (Exception e){}
+
+					try{
+						alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
+						System.out.println("Alerta ["+alerta+"]")
+						if(alertListContinueList(alerta)){
+							String telaEsperada="COBERTURAS";
+							tela = StringFormatter.stopString(recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0),":");
+							identificaTela(tela, telaEsperada)
+						} else {
+							//Avançar
+							clicarEmElementoDaTela('//*[@id="o_6"]', 3);
+						}
+					} catch (Exception e){}
+				}
+			}
+
+			if(enviado){
+				System.out.println()
+				verificaItens(aba, a, registros[2])
+			}
+
+		} else {
+			System.out.println()
+			fluxoCompletoCotacaoRenovacaoInternaOperacaoRecursivo(aba,a,registros[1])
 		}
-		
-		if(enviado){
-		   System.out.println()
-		   verificaItens(aba, a, registros[2])
+
+		System.out.println(enviado)
+
+		alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[1]', 'innerText', 0)
+		System.out.println("Alerta ["+alerta+"]")
+		if(alerta.equals(" 01 Alerta")){
+			if(!enviado){
+				avancarTelaItens()
+				System.out.println()
+				tabelaDePrecos(registros);
+				System.out.println(processado())
+				b = processado()
+				return b
+			}
 		}
-		
-	 } else {
-		System.out.println()
-		fluxoCompletoCotacaoRenovacaoInternaOperacaoRecursivo(aba,a,registros[1])
-	 }
-	 
-	 System.out.println(enviado)
-	
-	 alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[1]', 'innerText', 0)
-	 System.out.println("Alerta ["+alerta+"]")
-	 if(alerta.equals(" 01 Alerta")){ 
-	   if(!enviado){
-	      avancarTelaItens()
-		  System.out.println()
-		  tabelaDePrecos(registros);
-		  System.out.println(processado())
-		  b = processado()
-		  return b
-	   }
-	 }
-     return b;
+		return b;
 	}
-	
+
 	/**
 	 * @author ALZ_SUP54955
 	 */
@@ -425,9 +723,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 			avancarTelaItens()
 		}
 	}
-	
-	
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param aba
@@ -440,7 +736,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		alteraJanejaGenerica(0, 0)
 		fluxoCompletoCotacaoRenovacaoInternaOperacaoRecursivo(aba,a,apolice)
 	}
-	
+
 	/**
 	 * @author be54955
 	 * @param aba
@@ -449,8 +745,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 	public static fluxoCompletoCotacaoRenovacaoInternaOperacaoRecursivo(String aba,String a, String apolice){
 		fluxoCompletoCotacaoRenovacaoInternaOperacao(aba,a, apolice)
 	}
-	
-	
+
 	/**
 	 * @author be54955
 	 * @param aba
@@ -478,7 +773,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 			}
 		} catch (Exception e){}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @return
@@ -489,32 +784,32 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 			int numProcessados;
 			int numItens;
 			for(int i = 1; i <= dataOperacao.getRowNumbers(); i++) {
-					int j =  i - 1
-					System.out.println(dataOperacao.getValue(37, i))
-					if (dataOperacao.getValue(37, i).equals("Processado") && dataOperacao.getValue(2, i).equals(apolice)) {
-						numProcessados = numProcessados + 1;
-					}
+				int j =  i - 1
+				System.out.println(dataOperacao.getValue(37, i))
+				if (dataOperacao.getValue(37, i).equals("Processado") && dataOperacao.getValue(2, i).equals(apolice)) {
+					numProcessados = numProcessados + 1;
+				}
 			}
-			
+
 			for(int i = 1; i <= dataOperacao.getRowNumbers(); i++) {
 				int j =  i - 1
 				if (dataOperacao.getValue(2, i).equals(apolice)) {
 					numItens = numItens + 1;
 				}
-		}
-		System.out.println("OP - Apólice: ["+apolice+"]  Processados: ["+ numProcessados+"] Itens: ["+numItens+"]")
-		if(numProcessados==numItens){
-			b=true;
-		}
-		
-		if(numProcessados==0){
-			b=true;
-		}
-		
+			}
+			System.out.println("OP - Apólice: ["+apolice+"]  Processados: ["+ numProcessados+"] Itens: ["+numItens+"]")
+			if(numProcessados==numItens){
+				b=true;
+			}
+
+			if(numProcessados==0){
+				b=true;
+			}
+
 		} catch (Exception e){}
 		return b;
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @return
@@ -525,31 +820,31 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 			int numProcessados;
 			int numItens;
 			for(int i = 1; i <= data.getRowNumbers(); i++) {
-					int j =  i - 1
-					if (data.getValue(40, i).equals("Processado") && data.getValue(2, i).equals(apolice)) {
-						numProcessados = numProcessados + 1;
-					}
+				int j =  i - 1
+				if (data.getValue(40, i).equals("Processado") && data.getValue(2, i).equals(apolice)) {
+					numProcessados = numProcessados + 1;
+				}
 			}
-			
+
 			for(int i = 1; i <= data.getRowNumbers(); i++) {
 				int j =  i - 1
 				if (data.getValue(2, i).equals(apolice)) {
 					numItens = numItens + 1;
 				}
-		}
-		System.out.println("Apólice: ["+apolice+"]  Processados: ["+ numProcessados+"] Itens: ["+numItens+"]")
-		if(numProcessados==numItens){
-			b=true;
-		}
-		
-		if(numProcessados==0){
-			b=true;
-		}
-		
+			}
+			System.out.println("Apólice: ["+apolice+"]  Processados: ["+ numProcessados+"] Itens: ["+numItens+"]")
+			if(numProcessados==numItens){
+				b=true;
+			}
+
+			if(numProcessados==0){
+				b=true;
+			}
+
 		} catch (Exception e){}
 		return b;
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @return
@@ -559,18 +854,18 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		try{
 			List<String> listaProposta = new ArrayList<>();
 			for(int i = 1; i <= dataOperacao.getRowNumbers(); i++) {
-					int j =  i - 1
-		//			System.out.println("Proposta: "+ dataOperacao.getValue(38, i) +" Apólice "+dataOperacao.getValue(2, i))
-					if (dataOperacao.getValue(2, i).equals(apolice)) {
-						listaProposta.add(dataOperacao.getValue(38, i));
-					}
+				int j =  i - 1
+				//			System.out.println("Proposta: "+ dataOperacao.getValue(38, i) +" Apólice "+dataOperacao.getValue(2, i))
+				if (dataOperacao.getValue(2, i).equals(apolice)) {
+					listaProposta.add(dataOperacao.getValue(38, i));
 				}
+			}
 			p = listaProposta.get(1);
-			
+
 			return p;
 		} catch (Exception e){}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param registros
@@ -593,7 +888,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		System.out.println(processado())
 		return processado()
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @return
@@ -608,28 +903,28 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 					alteraJanejaGenerica(1, 5)
 					tela = recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0)
 					if(listaDeTelas(tela)){
-						 //Operatuva
-						 selecionaItemLista("Operações Pendentes", '//*[@id="divAppContent"]/table/tbody/tr[1]/td/table/tbody/tr[2]/td', 'div');
+						//Operatuva
+						selecionaItemLista("Operações Pendentes", '//*[@id="divAppContent"]/table/tbody/tr[1]/td/table/tbody/tr[2]/td', 'div');
 					} else {
-					  fecharJanelaAtual(1)
-					  alteraJanejaGenerica(0, 0)
-					  alerta = "Alerta: Falha Tela - Menu Produção - Não apresentada";
-					  enviado = false;
+						fecharJanelaAtual(1)
+						alteraJanejaGenerica(0, 0)
+						alerta = "Alerta: Falha Tela - Menu Produção - Não apresentada";
+						enviado = false;
 					}
 				}else {
-				  fecharJanelaAtual(1)
-				  alteraJanejaGenerica(0, 0)
-				  enviado = false;
+					fecharJanelaAtual(1)
+					alteraJanejaGenerica(0, 0)
+					enviado = false;
 				}
 			}
-			} catch (Exception e){
-			 fecharJanelaAtual(1)
-			 alteraJanejaGenerica(0, 0)
-			 alerta = "Falha ao carregar a tela - Menu Produção";
-			 enviado = false;
-		   }
+		} catch (Exception e){
+			fecharJanelaAtual(1)
+			alteraJanejaGenerica(0, 0)
+			alerta = "Falha ao carregar a tela - Menu Produção";
+			enviado = false;
+		}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param proposta
@@ -656,25 +951,25 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 							clicarEmElementoDaTela('//*[@alt="Editar"]', 0);
 						}
 					} else {
-					  fecharJanelaAtual(1)
-					  alteraJanejaGenerica(0, 0)
-					  alerta = "Alerta: Falha Tela - Operações Pendentes - Não apresentada";
-					  enviado = false;
+						fecharJanelaAtual(1)
+						alteraJanejaGenerica(0, 0)
+						alerta = "Alerta: Falha Tela - Operações Pendentes - Não apresentada";
+						enviado = false;
 					}
 				}else {
-				  fecharJanelaAtual(1)
-				  alteraJanejaGenerica(0, 0)
-				  enviado = false;
+					fecharJanelaAtual(1)
+					alteraJanejaGenerica(0, 0)
+					enviado = false;
 				}
 			}
-			} catch (Exception e){
-			 fecharJanelaAtual(1)
-			 alteraJanejaGenerica(0, 0)
-			 alerta = "Alerta: Falha ao carregar a tela - Operações Pendentes";
-			 enviado = false;
-		   }
+		} catch (Exception e){
+			fecharJanelaAtual(1)
+			alteraJanejaGenerica(0, 0)
+			alerta = "Alerta: Falha ao carregar a tela - Operações Pendentes";
+			enviado = false;
+		}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param registros
@@ -689,27 +984,27 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 				if(!alertListBlocList(alerta)){
 					System.out.println()
 					tela = recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0)
-					 if(tela.contains("D. BÁSICOS")){ // TELA DADOS BASICOS
-						 //Avançar
-						 clicarEmElementoDaTela('//*[@id="btnAceptar"]', 0);
-					 } else {
-					   fecharJanelaAtual(1)
-					   alteraJanejaGenerica(0, 0)
-					   alerta = "Alerta: Falha Tela - D. BÁSICOS  - Não apresentada";
-					   enviado = false;
+					if(tela.contains("D. BÁSICOS")){ // TELA DADOS BASICOS
+						//Avançar
+						clicarEmElementoDaTela('//*[@id="btnAceptar"]', 0);
+					} else {
+						fecharJanelaAtual(1)
+						alteraJanejaGenerica(0, 0)
+						alerta = "Alerta: Falha Tela - D. BÁSICOS  - Não apresentada";
+						enviado = false;
 					}
 				} else {
-				  fecharJanelaAtual(1)
-				  alteraJanejaGenerica(0, 0)
-				  enviado = false;
+					fecharJanelaAtual(1)
+					alteraJanejaGenerica(0, 0)
+					enviado = false;
 				}
 			}
 		} catch (Exception e){
-		  fecharJanelaAtual(1)
-		  alteraJanejaGenerica(0, 0)
-		  alerta = "Alerta: Falha ao carregar a tela - D. BÁSICOS";
-		  enviado = false;
-	  }
+			fecharJanelaAtual(1)
+			alteraJanejaGenerica(0, 0)
+			alerta = "Alerta: Falha ao carregar a tela - D. BÁSICOS";
+			enviado = false;
+		}
 	}
 
 	/**
@@ -726,7 +1021,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		}
 		return b;
 	}
-		
+
 	/**
 	 * @author Alz_sup54955
 	 * @param registros
@@ -742,43 +1037,43 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 					alteraJanejaGenerica(1, 5)
 					tela = recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0)
 					if(listaDeTelas(tela)){
-						 //Tipo Seleção
-						 clicarEmElementoDaTela(tipoEmissao("Emissão"), 0);
-						 //Agrupamento
-						 selecionaItemLista("Auto Frota", '//*[@id="agrupacion"]', 'option');
-						 //Produto
-						 selecionaItemLista("Novo Frota - Automovel", '//*[@id="producto"]', 'option');
-						 //Corretor
-						 xpath = '//*[@id="mediador"]';
-						 limpaCampo(xpath, 5)
-						 preencheXpath(xpath, registros[3], 0);
-						 commandTAB(xpath)
-						 //Selecionar
-						 clicarEmElementoDaTela('//*[@id="btnSeleccionar"]', 2);
-						 //Operatuva
-						 selecionaItemLista("Emitir Apólice de Multisituação Ampliação", '//*[@id="codOperativa"]', 'option');
-						 //Avançar
-						 clicarEmElementoDaTela('//*[@id="btnSeleccionOperativa"]', 0);
+						//Tipo Seleção
+						clicarEmElementoDaTela(tipoEmissao("Emissão"), 0);
+						//Agrupamento
+						selecionaItemLista("Auto Frota", '//*[@id="agrupacion"]', 'option');
+						//Produto
+						selecionaItemLista("Novo Frota - Automovel", '//*[@id="producto"]', 'option');
+						//Corretor
+						xpath = '//*[@id="mediador"]';
+						limpaCampo(xpath, 5)
+						preencheXpath(xpath, registros[3], 0);
+						commandTAB(xpath)
+						//Selecionar
+						clicarEmElementoDaTela('//*[@id="btnSeleccionar"]', 2);
+						//Operatuva
+						selecionaItemLista("Emitir Apólice de Multisituação Ampliação", '//*[@id="codOperativa"]', 'option');
+						//Avançar
+						clicarEmElementoDaTela('//*[@id="btnSeleccionOperativa"]', 0);
 					} else {
-					  fecharJanelaAtual(1)
-					  alteraJanejaGenerica(0, 0)
-					  alerta = "Alerta: Falha Tela - Menu Produção - Não apresentada";
-					  enviado = false;
+						fecharJanelaAtual(1)
+						alteraJanejaGenerica(0, 0)
+						alerta = "Alerta: Falha Tela - Menu Produção - Não apresentada";
+						enviado = false;
 					}
 				}else {
-				  fecharJanelaAtual(1)
-				  alteraJanejaGenerica(0, 0)
-				  enviado = false;
+					fecharJanelaAtual(1)
+					alteraJanejaGenerica(0, 0)
+					enviado = false;
 				}
 			}
-			} catch (Exception e){
-			 fecharJanelaAtual(1)
-			 alteraJanejaGenerica(0, 0)
-			 alerta = "Alerta: Falha ao carregar a tela - Menu Produção";
-			 enviado = false;
-		   }
+		} catch (Exception e){
+			fecharJanelaAtual(1)
+			alteraJanejaGenerica(0, 0)
+			alerta = "Alerta: Falha ao carregar a tela - Menu Produção";
+			enviado = false;
+		}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param cotacao
@@ -793,57 +1088,57 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 				if(!alertListBlocList(alerta)){
 					System.out.println()
 					tela = recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0)
-					 if(tela.contains("D. BÁSICOS")){ // TELA DADOS BASICOS
-						 System.out.println()
-						 // INICIO VIGENCIA
-						 xpath = '//*[@id="DatosGeneralesBean$fechaEfecto"]';
-						 limpaCampo(xpath, 0)
-						 preencheXpath(xpath,  ExtractDates.formatDateToBR(registros[6]), 0);
-						 //Forma de pagamento
-						 selecionaItemLista("Boleto Bancário", '//*[@id="DatosGeneralesBean$primRecibo"]', 'option');
-						 // Dia do Pagamento
-						 xpath = '//*[@id="DatosGeneralesBean$diaPago"]';
-						 limpaCampo(xpath, 0)
-						 preencheXpath(xpath, "1", 0);
-						 // CPF/CNPJ Tomador
-						 xpath = '//*[@id="IntervinientesBean$nifTomador_doc"]';
-						 limpaCampo(xpath, 0)
-						 preencheXpath(xpath, registros[9], 0);
-						 //Nome do Tomador
-						 xpath = '//*[@id="IntervinientesBean$nomFigTomadorValue"]';
-						 limpaCampo(xpath, 0)
-						 preencheXpath(xpath, registros[8], 0);
-						 WebUI.delay(5);
-						 //Avançar
-						 clicarEmElementoDaTela('//*[@id="btnAceptar"]', 0);
-						 WebUI.delay(5);
-						 try{
-							  String alert = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 1)
-							  if(alertListContinueList(alert)){
-								  //Avançar
-								  clicarEmElementoDaTela('//*[@id="btnAceptar"]', 0);
-							  }
-						 } catch (Exception e){}
-					 } else {
-					   fecharJanelaAtual(1)
-					   alteraJanejaGenerica(0, 0)
-					   alerta = "Alerta: Falha Tela - D. BÁSICOS  - Não apresentada";
-					   enviado = false;
+					if(tela.contains("D. BÁSICOS")){ // TELA DADOS BASICOS
+						System.out.println()
+						// INICIO VIGENCIA
+						xpath = '//*[@id="DatosGeneralesBean$fechaEfecto"]';
+						limpaCampo(xpath, 0)
+						preencheXpath(xpath,  ExtractDates.formatDateToBR(registros[6]), 0);
+						//Forma de pagamento
+						selecionaItemLista("Boleto Bancário", '//*[@id="DatosGeneralesBean$primRecibo"]', 'option');
+						// Dia do Pagamento
+						xpath = '//*[@id="DatosGeneralesBean$diaPago"]';
+						limpaCampo(xpath, 0)
+						preencheXpath(xpath, "1", 0);
+						// CPF/CNPJ Tomador
+						xpath = '//*[@id="IntervinientesBean$nifTomador_doc"]';
+						limpaCampo(xpath, 0)
+						preencheXpath(xpath, registros[9], 0);
+						//Nome do Tomador
+						xpath = '//*[@id="IntervinientesBean$nomFigTomadorValue"]';
+						limpaCampo(xpath, 0)
+						preencheXpath(xpath, registros[8], 0);
+						WebUI.delay(5);
+						//Avançar
+						clicarEmElementoDaTela('//*[@id="btnAceptar"]', 0);
+						WebUI.delay(5);
+						try{
+							String alert = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 1)
+							if(alertListContinueList(alert)){
+								//Avançar
+								clicarEmElementoDaTela('//*[@id="btnAceptar"]', 0);
+							}
+						} catch (Exception e){}
+					} else {
+						fecharJanelaAtual(1)
+						alteraJanejaGenerica(0, 0)
+						alerta = "Alerta: Falha Tela - D. BÁSICOS  - Não apresentada";
+						enviado = false;
 					}
 				} else {
-				  fecharJanelaAtual(1)
-				  alteraJanejaGenerica(0, 0)
-				  enviado = false;
+					fecharJanelaAtual(1)
+					alteraJanejaGenerica(0, 0)
+					enviado = false;
 				}
 			}
 		} catch (Exception e){
-		  fecharJanelaAtual(1)
-		  alteraJanejaGenerica(0, 0)
-		  alerta = "Alerta: Falha ao carregar a tela - D. BÁSICOS";
-		  enviado = false;
-	  }
+			fecharJanelaAtual(1)
+			alteraJanejaGenerica(0, 0)
+			alerta = "Alerta: Falha ao carregar a tela - D. BÁSICOS";
+			enviado = false;
+		}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param registros
@@ -856,83 +1151,83 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 				alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
 				System.out.println("Alerta ["+alerta+"]")
 				if(!alertListBlocList(alerta)){
-				  System.out.println()
-				  tela = StringFormatter.pointStop(recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0),"APPLICATION.PAGE.PDADOSAPOLFROTA");
-				  if(listaDeTelas(tela)){
-					//Tipo de Seguro
-					selecionaItemLista("Renovação Interna sem sinistro", '//*[@id="DadosApolFrotaBean$tipoSeguro"]', 'option');
-					try{
-					  // No. da apólice
-					  xpath = '//*[@id="DadosApolFrotaBean$nmrApolice"]';
-					  limpaCampo(xpath, 2)
-					  preencheXpath(xpath, registros[1], 2);
-				   } catch (Exception e){}
-				  //Tipo de Transporte
-				  selecionaItemLista("Não se Aplica", '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$tipoDeTransporte"]', 'option');
-				  //Carga Transportada 1
-				  selecionaItemLista("Não se aplica", '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$cargaTransportada1"]', 'option');
-				  //Carga Transportada 2
-				  selecionaItemLista("Não se aplica", '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$cargaTransportada2"]', 'option');
-				  //Carga Transportada 3
-				  selecionaItemLista("Não se aplica", '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$cargaTransportada3"]', 'option');
-				  //Em caso de viagem, onde os veículos pernoitam?
-				  selecionaItemLista("Não se aplica / Não viaja", '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$pernoiteDosVeiculos"]', 'option');
-				  //Qual a região de circulação mais frequente?
-				  selecionaItemLista("Território nacional, com circulação na região de São Paulo e/ou Rio de Janeiro", '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$regiaoCirculacaoMaisFrequente"]', 'option');
-				  //Gerenciamento de Riscos
-				  xpath = '//*[@id="x_gerenciamentosDeRiscos"]';
-				  try{
-				  limpaCampo(xpath, 0)
-				  } catch (Exception e){}
-				  
-				  preencheXpath(xpath, "Não Possui", 0);
-				  //Declaração de aceite
-				  clicarEmElementoDaTela('//*[@id="x_declaradoAceite"]', 0);
-				  WebUI.delay(5);
-				  //Avançar
-				  clicarEmElementoDaTela('//*[@id="o_4"]', 0);
-				  WebUI.delay(15);
-				  System.out.println();
-				  try{
-					  alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
-					  System.out.println("Alerta ["+alerta+"]")
-					  if(alerta.equals(" Apólice possui Sinistro. Favor selecionar Renovação Interna Com Sinistro.")){
-						  //Carga Transportada 3
-						  selecionaItemLista(tipoSeguro, '//*[@id="DadosApolFrotaBean$tipoSeguro"]', 'option');
-						  //Avançar
-						  clicarEmElementoDaTela('//*[@id="o_4"]', 0);
-					  }
-				  } catch (Exception e){}
-				  WebUI.delay(5);
-				  try{
-					  alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
-					  System.out.println("Alerta ["+alerta+"]")
-					  if(alertListContinueList(alerta)){
-						  //Avançar
-						  clicarEmElementoDaTela('//*[@id="o_4"]', 0);
-					  }
-				  } catch (Exception e){}
-				  
-				  } else {
+					System.out.println()
+					tela = StringFormatter.pointStop(recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0),"APPLICATION.PAGE.PDADOSAPOLFROTA");
+					if(listaDeTelas(tela)){
+						//Tipo de Seguro
+						selecionaItemLista("Renovação Interna sem sinistro", '//*[@id="DadosApolFrotaBean$tipoSeguro"]', 'option');
+						try{
+							// No. da apólice
+							xpath = '//*[@id="DadosApolFrotaBean$nmrApolice"]';
+							limpaCampo(xpath, 2)
+							preencheXpath(xpath, registros[1], 2);
+						} catch (Exception e){}
+						//Tipo de Transporte
+						selecionaItemLista(registros[43], '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$tipoDeTransporte"]', 'option');
+						//Carga Transportada 1
+						selecionaItemLista(registros[45] , '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$cargaTransportada1"]', 'option');
+						//Carga Transportada 2
+						selecionaItemLista("Não se aplica", '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$cargaTransportada2"]', 'option');
+						//Carga Transportada 3
+						selecionaItemLista("Não se aplica", '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$cargaTransportada3"]', 'option');
+						//Em caso de viagem, onde os veículos pernoitam?
+						selecionaItemLista(registros[44], '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$pernoiteDosVeiculos"]', 'option');
+						//Qual a região de circulação mais frequente?
+						selecionaItemLista("Território nacional, com circulação na região de São Paulo e/ou Rio de Janeiro", '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$regiaoCirculacaoMaisFrequente"]', 'option');
+						//Gerenciamento de Riscos
+						xpath = '//*[@id="x_gerenciamentosDeRiscos"]';
+						try{
+							limpaCampo(xpath, 0)
+						} catch (Exception e){}
+
+						preencheXpath(xpath, "Não Possui", 0);
+						//Declaração de aceite
+						clicarEmElementoDaTela('//*[@id="x_declaradoAceite"]', 0);
+						WebUI.delay(5);
+						//Avançar
+						clicarEmElementoDaTela('//*[@id="o_4"]', 0);
+						WebUI.delay(15);
+						System.out.println();
+						try{
+							alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
+							System.out.println("Alerta ["+alerta+"]")
+							if(alerta.equals(" Apólice possui Sinistro. Favor selecionar Renovação Interna Com Sinistro.")){
+								//Carga Transportada 3
+								selecionaItemLista(tipoSeguro, '//*[@id="DadosApolFrotaBean$tipoSeguro"]', 'option');
+								//Avançar
+								clicarEmElementoDaTela('//*[@id="o_4"]', 0);
+							}
+						} catch (Exception e){}
+						WebUI.delay(5);
+						try{
+							alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
+							System.out.println("Alerta ["+alerta+"]")
+							if(alertListContinueList(alerta)){
+								//Avançar
+								clicarEmElementoDaTela('//*[@id="o_4"]', 0);
+							}
+						} catch (Exception e){}
+
+					} else {
+						fecharJanelaAtual(1)
+						alteraJanejaGenerica(0, 0)
+						alerta = "Alerta: Falha Tela - Application Page Dados Apol Frota - Não apresentada";
+						enviado = false;
+					}
+				} else {
 					fecharJanelaAtual(1)
 					alteraJanejaGenerica(0, 0)
-					alerta = "Alerta: Falha Tela - Application Page Dados Apol Frota - Não apresentada";
 					enviado = false;
-				  }
-				} else {
-				  fecharJanelaAtual(1)
-				  alteraJanejaGenerica(0, 0)
-				  enviado = false;
 				}
-			  }
-			} catch (Exception e){
-			  fecharJanelaAtual(1)
-			  alteraJanejaGenerica(0, 0)
-			  alerta = "Alerta: Falha ao carregar a tela - Application Page Dados Apol Frota";
-			  enviado = false;
-		   }
+			}
+		} catch (Exception e){
+			fecharJanelaAtual(1)
+			alteraJanejaGenerica(0, 0)
+			alerta = "Alerta: Falha ao carregar a tela - Application Page Dados Apol Frota";
+			enviado = false;
+		}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param registros
@@ -946,86 +1241,86 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 				alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
 				System.out.println("Alerta ["+alerta+"]")
 				if(!alertListBlocList(alerta)){
-				  tela = StringFormatter.stopString(recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0),":");
-				  if(listaDeTelas(tela)){
-					  System.out.println()
-					  operacao = StringFormatter.nextStop(recuperaValor('//*[@id="cellAppPromptHeaderArea"]','innerText', 0 ).replaceAll("[\\[\\]]", ""), "AUTOMOVEL",0);
-					  System.out.println("Operação: "+operacao)
-					  int k=1;
-					  for(int i = 1; i <= data.getRowNumbers(); i++) {
-						  int j =  i - 1
-						  enviado = true;
-					      System.out.println("["+data.getValue(cellCheck, i)+"] ["+ data.getValue(2, i).trim()+"] ["+registros[1].trim()+"]")
-						  if(  data.getValue(cellCheck, i).equals('Processar') && data.getValue(2, i).trim().equals(registros[1].trim()) ) {
-							 List<String> item = new ArrayList<>();
-							 lista( item , i)
-							 item[15]=regrasDeSinistros(item[0], item[2], item[15], item[5], item[6]);
-							 item[42]="Não";
-							 item[43]="1 - Próprios (PJ)";
-							 item[44]="por Itens"
-							 item[45]="N"
-							 item[46]= regrasDeCoberturasDeGastosDefesa(item[37], item[27], item[28]);
-							 System.out.println("INDEX ["+i+"] ITEM ["+k+"] SITUAÇÃO ["+item[11]+"] NOVA CLASSE DE BÔNUS ["+item[15]+"] COB GASTO DEFESA ["+item[46]+"]")
-							 String it = item[2]
-							 String ap = item[1]
-							 salvarEvidenciasClasseDeBonus(j, aba,  item[15] );
-							 //Apolice
-							 if(situacao(item[12])){
-								item[2]=k;
-								System.out.println("ITEM ["+item[2]+"] ITEM ["+it+"] APOLICE ["+ap+"] ["+item[15]+"]")
-								if(!erroTelaPantallaEspecificaPorDefinir()){
-								   if(gravarItem(item)) {
-								//	  alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
-									  System.out.println("Alerta ["+alerta+"]")
-									  if(!alertListBlocList(alerta)){
-									    salvarEvidenciasApoliceItem(aba ,ap,it )
-									  } else {
-									    fecharJanelaAtual(1)
-									    alteraJanejaGenerica(0, 0)
-									    enviado = false;
-									  }
-								   } else {
-									 alerta = "Alerta: "+item[12]
-									 salvarEvidenciasApoliceItem(aba ,ap,it)
-								   }
-								   k = k+1;
+					tela = StringFormatter.stopString(recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0),":");
+					if(listaDeTelas(tela)){
+						System.out.println()
+						operacao = StringFormatter.nextStop(recuperaValor('//*[@id="cellAppPromptHeaderArea"]','innerText', 0 ).replaceAll("[\\[\\]]", ""), "AUTOMOVEL",0);
+						System.out.println("Operação: "+operacao)
+						int k=1;
+						for(int i = 1; i <= data.getRowNumbers(); i++) {
+							int j =  i - 1
+							enviado = true;
+							System.out.println("["+data.getValue(cellCheck, i)+"] ["+ data.getValue(2, i).trim()+"] ["+registros[1].trim()+"]")
+							if(  data.getValue(cellCheck, i).equals('Processar') && data.getValue(2, i).trim().equals(registros[1].trim()) ) {
+								List<String> item = new ArrayList<>();
+								lista( item , i)
+								item[15]=regrasDeSinistros(item[0], item[2], item[15], item[5], item[6]);
+								item[42]="Não";
+								item[43]="1 - Próprios (PJ)";
+								item[44]="por Itens"
+								item[45]="N"
+								item[46]= regrasDeCoberturasDeGastosDefesa(item[37], item[27], item[28]);
+								System.out.println("INDEX ["+i+"] ITEM ["+k+"] SITUAÇÃO ["+item[11]+"] NOVA CLASSE DE BÔNUS ["+item[15]+"] COB GASTO DEFESA ["+item[46]+"]")
+								String it = item[2]
+								String ap = item[1]
+								salvarEvidenciasClasseDeBonus(j, aba,  item[15] );
+								//Apolice
+								if(situacao(item[12])){
+									item[2]=k;
+									System.out.println("ITEM ["+item[2]+"] ITEM ["+it+"] APOLICE ["+ap+"] ["+item[15]+"]")
+									if(!erroTelaPantallaEspecificaPorDefinir()){
+										if(gravarItem(item)) {
+											//	  alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
+											System.out.println("Alerta ["+alerta+"]")
+											if(!alertListBlocList(alerta)){
+												salvarEvidenciasApoliceItem(aba ,ap,it )
+											} else {
+												fecharJanelaAtual(1)
+												alteraJanejaGenerica(0, 0)
+												enviado = false;
+											}
+										} else {
+											alerta = "Alerta: "+item[12]
+											salvarEvidenciasApoliceItem(aba ,ap,it)
+										}
+										k = k+1;
+									} else {
+										break;
+									}
+
 								} else {
-								  break;
+									alerta = "Alerta: "+item[12]
+									salvarEvidenciasApoliceItem(aba ,ap,it )
 								}
-								 
-								} else {
-								  alerta = "Alerta: "+item[12]
-								  salvarEvidenciasApoliceItem(aba ,ap,it )
-							 }
-						  }
+							}
+						}
+						System.out.println("erroTela ["+erroTela+"]")
+						if(!erroTela){
+							//Avançar
+							clicarEmElementoDaTela('//*[@id="o_4"]', 3);
+						}
+
+						System.out.println()
+					} else {
+						fecharJanelaAtual(1)
+						alteraJanejaGenerica(0, 0)
+						alerta = "Alerta: Falha Tela - Itens de Frota - Não apresentada";
+						enviado = false;
 					}
-					System.out.println("erroTela ["+erroTela+"]")
-					if(!erroTela){
-					//Avançar
-					 clicarEmElementoDaTela('//*[@id="o_4"]', 3);
-					}
-					
-					System.out.println()
-				  } else {
+				} else {
+					System.out.println("alerta ["+alerta+"]\n")
 					fecharJanelaAtual(1)
 					alteraJanejaGenerica(0, 0)
-					alerta = "Alerta: Falha Tela - Itens de Frota - Não apresentada";
 					enviado = false;
-				  }
-				} else {
-				  System.out.println("alerta ["+alerta+"]\n")
-				  fecharJanelaAtual(1)
-				  alteraJanejaGenerica(0, 0)
-				  enviado = false;
 				}
-			  }
-			} catch (Exception e){
-			  fecharJanelaAtual(1)
-			  alteraJanejaGenerica(0, 0)
-			  enviado = false;
-		   }
+			}
+		} catch (Exception e){
+			fecharJanelaAtual(1)
+			alteraJanejaGenerica(0, 0)
+			enviado = false;
+		}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param registros
@@ -1039,97 +1334,97 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 				alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
 				System.out.println("Alerta ["+alerta+"]")
 				if(!alertListBlocList(alerta)){
-				  tela = StringFormatter.stopString(recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0),":");
-				  if(listaDeTelas(tela)){
-					  System.out.println()
-					  operacao = StringFormatter.nextStop(recuperaValor('//*[@id="cellAppPromptHeaderArea"]','innerText', 0 ).replaceAll("[\\[\\]]", ""), "AUTOMOVEL",0);
-					  System.out.println("Operação: "+operacao)
-					  System.out.println("Itens: "+dataOperacao.getRowNumbers())
-					  int k;
-					  for(int i = 1; i <= dataOperacao.getRowNumbers(); i++) {
-						  int j =  i - 1
-						  enviado = true;
-						  if(  dataOperacao.getValue(cellCheck, i).equals('Processar') && dataOperacao.getValue(2, i).equals(registros[1]) ) {
-							 List<String> item = new ArrayList<>();
-							 listaOperacao( item , i)
-							 item[15]=regrasDeSinistros(item[0], item[2], item[15], item[5], item[6]);
-							 item[42]="Não";
-							 item[43]="1 - Próprios (PJ)";
-							 item[44]="por Itens"
-							 item[45]="N"
-							 item[46]= regrasDeCoberturasDeGastosDefesa(item[37], item[27], item[28]);
-							 System.out.println("INDEX ["+i+"] ITEM ["+k+"] SITUAÇÃO ["+item[11]+"] ITEM ["+item[2]+"]")
-							 String it = item[2]
-							 String ap = item[1]
-							 //Apolice
-							 if(situacao(item[11])){
-								selecionaListaDeElementos('//*[@id="itensBody-scroll"]','tr')
-								int itens = listOfElements.size()
-								System.out.println("ITENS ["+itens+"]")
-								//k = item[2];
-								item[2]=itens+1;
-								System.out.println("ITEM ["+item[2]+"] ITEM ["+it+"] APOLICE ["+ap+"]")
-								if(!erroTelaPantallaEspecificaPorDefinir()){
-								   if(gravarItem(item)) {
-									 salvarEvidenciasApoliceItem(aba ,ap,it )
-								   } else {
-									 alerta = "Alerta: "+item[11]
-									 salvarEvidenciasApoliceItem(aba ,ap,it)
-								   }
-								   System.out.println("PROXIMO ITEM ["+item[2]+"] ITEM ["+it+"] APOLICE ["+ap+"]")
+					tela = StringFormatter.stopString(recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0),":");
+					if(listaDeTelas(tela)){
+						System.out.println()
+						operacao = StringFormatter.nextStop(recuperaValor('//*[@id="cellAppPromptHeaderArea"]','innerText', 0 ).replaceAll("[\\[\\]]", ""), "AUTOMOVEL",0);
+						System.out.println("Operação: "+operacao)
+						System.out.println("Itens: "+dataOperacao.getRowNumbers())
+						int k;
+						for(int i = 1; i <= dataOperacao.getRowNumbers(); i++) {
+							int j =  i - 1
+							enviado = true;
+							if(  dataOperacao.getValue(cellCheck, i).equals('Processar') && dataOperacao.getValue(2, i).equals(registros[1]) ) {
+								List<String> item = new ArrayList<>();
+								listaOperacao( item , i)
+								item[15]=regrasDeSinistros(item[0], item[2], item[15], item[5], item[6]);
+								item[42]="Não";
+								item[43]="1 - Próprios (PJ)";
+								item[44]="por Itens"
+								item[45]="N"
+								item[46]= regrasDeCoberturasDeGastosDefesa(item[37], item[27], item[28]);
+								System.out.println("INDEX ["+i+"] ITEM ["+k+"] SITUAÇÃO ["+item[11]+"] ITEM ["+item[2]+"]")
+								String it = item[2]
+								String ap = item[1]
+								//Apolice
+								if(situacao(item[11])){
+									selecionaListaDeElementos('//*[@id="itensBody-scroll"]','tr')
+									int itens = listOfElements.size()
+									System.out.println("ITENS ["+itens+"]")
+									//k = item[2];
+									item[2]=itens+1;
+									System.out.println("ITEM ["+item[2]+"] ITEM ["+it+"] APOLICE ["+ap+"]")
+									if(!erroTelaPantallaEspecificaPorDefinir()){
+										if(gravarItem(item)) {
+											salvarEvidenciasApoliceItem(aba ,ap,it )
+										} else {
+											alerta = "Alerta: "+item[11]
+											salvarEvidenciasApoliceItem(aba ,ap,it)
+										}
+										System.out.println("PROXIMO ITEM ["+item[2]+"] ITEM ["+it+"] APOLICE ["+ap+"]")
+									} else {
+										break;
+									}
+
 								} else {
-								  break;
+									alerta = "Alerta: "+item[12]
+									salvarEvidenciasApoliceItem(aba ,ap,it )
 								}
-								 
-								} else {
-								  alerta = "Alerta: "+item[12]
-								  salvarEvidenciasApoliceItem(aba ,ap,it )
-							 }
-						  }
-					 }
-					 System.out.println(erroTela)
-					 
-					if(!erroTela){
-					//Avançar
-					 clicarEmElementoDaTela('//*[@id="o_4"]', 3);
-					 try{
-						 ajusteAlerta(registros[1])
-					 }catch (Exception e){}
-					 
-					 try{
-						alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
-						System.out.println("Alerta ["+alerta+"]")
-						if(alertListContinueList(alerta)){
-							String telaEsperada="COBERTURAS";
-							tela = StringFormatter.stopString(recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0),":");
-							identificaTela(tela, telaEsperada)
-						} else {
-						//Avançar
-						clicarEmElementoDaTela('//*[@id="o_6"]', 3);
+							}
 						}
-					} catch (Exception e){}
+						System.out.println(erroTela)
+
+						if(!erroTela){
+							//Avançar
+							clicarEmElementoDaTela('//*[@id="o_4"]', 3);
+							try{
+								ajusteAlerta(registros[1])
+							}catch (Exception e){}
+
+							try{
+								alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
+								System.out.println("Alerta ["+alerta+"]")
+								if(alertListContinueList(alerta)){
+									String telaEsperada="COBERTURAS";
+									tela = StringFormatter.stopString(recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0),":");
+									identificaTela(tela, telaEsperada)
+								} else {
+									//Avançar
+									clicarEmElementoDaTela('//*[@id="o_6"]', 3);
+								}
+							} catch (Exception e){}
+						}
+
+						System.out.println()
+					} else {
+						fecharJanelaAtual(1)
+						alteraJanejaGenerica(0, 0)
+						alerta = "Alerta: Falha Tela - Itens de Frota - Não apresentada";
+						enviado = false;
 					}
-					
-					System.out.println()
-				  } else {
+				} else {
 					fecharJanelaAtual(1)
 					alteraJanejaGenerica(0, 0)
-					alerta = "Alerta: Falha Tela - Itens de Frota - Não apresentada";
 					enviado = false;
-				  }
-				} else {
-				  fecharJanelaAtual(1)
-				  alteraJanejaGenerica(0, 0)
-				  enviado = false;
 				}
-			  }
-			} catch (Exception e){
-			  fecharJanelaAtual(1)
-			  alteraJanejaGenerica(0, 0)
-			  enviado = false;
-		   }
+			}
+		} catch (Exception e){
+			fecharJanelaAtual(1)
+			alteraJanejaGenerica(0, 0)
+			enviado = false;
+		}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param apolice
@@ -1139,12 +1434,12 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
 		System.out.println("Alerta ["+alerta+"]")
 		while(alertListContinueList(alerta)){
-			  ajusteAlerta(registros, apolice)
-			  identificaAlerta( registros , apolice)
+			ajusteAlerta(registros, apolice)
+			identificaAlerta( registros , apolice)
 		}
 		System.out.println("SAINDO DO RECURSIVO...")
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param apolice
@@ -1177,7 +1472,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 			ajustaItem(registros, itensList.get(n), apolice)
 		}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param numeroItem
@@ -1190,101 +1485,101 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 			int j =  i - 1
 			enviado = true;
 			if(  data.getValue(2, i).equals(numeroApolice) && data.getValue(3, i).equals(numeroItem) ) {
-			   List<String> item = new ArrayList<>();
-			   lista( item , i)
-			   item[15]=regrasDeSinistros(item[0], item[2], item[15], item[5], item[6]);
-			   item[42]="Não";
-			   item[43]="1 - Próprios (PJ)";
-			   item[44]="por Itens"
-			   item[45]="N"
-			   item[46]= regrasDeCoberturasDeGastosDefesa(item[37], item[27], item[28]);
-			   System.out.println("INDEX ["+i+"] ITEM ["+item[2]+"] APOLICE ["+item[1]+"] CHASSI ["+item[13]+"]")
-			   WebUI.delay(5);
-			   //Valor de referência
-			   int v = Integer.parseInt(item[17])
-			   System.out.println("Valor de referência ["+v+"]")
-			   //Filtro
-			   selecionaItemLista(item[39], '//*[@id="x_filtro"]', 'option');
-			   //Seleciona item
-			   selecionaItemLista(item[2].toString(), '//*[@id="coberturasSectionContent"]/table/tbody/tr/td[1]/table/tbody/tr[3]/td/table/tbody/tr[1]/td/table/tbody/tr/td[2]/table', 'option');
-			   //TIPO COBERTURA CASCO
-			   int t = Integer.parseInt(item[23])
-			   System.out.println(t)
-			   if(t==0){
-				   //Contrata Casco e(ou) Val. Determinado
-				   selecionaItemLista("Não", '//*[@id="x_val_det"]', 'option');
-				   //FIPE
-				   selecionaItemLista("0", '//*[@id="x_perc_fipe"]', 'option');
-				   //selecionaItemListaAtributo("O",'//*[@id="x_perc_fipe"]' , 'option', 'value' )
-			   } else {
-			   
-			   //FIPE
-			   regraFipe(item, v)
-			   //FRANQUIA
-			   selecionaItemLista(tipoFranquia(item[25]), '//*[@id="x_tipo_franquia"]', 'option');
-			   }
-			   
-			   //RCF - Danos Materiais
-			   selecionaItemLista(CurrencyMonetary.formataValorMonetario(item[26]).trim(), '//*[@id="x_danos_materiais"]', 'option');
-			   //RCF - Danos Corporais
-			   selecionaItemLista(CurrencyMonetary.formataValorMonetario(item[27]).trim(), '//*[@id="x_danos_corporais"]', 'option');
-			   //RCF - Danos Morais e Estéticos
-			   selecionaItemLista(CurrencyMonetary.formataValorMonetario(item[28]).trim(), '//*[@id="x_danos_morais"]', 'option');
-			   
-			   t = Integer.parseInt(item[29])
-			   System.out.println("APP - Morte ["+t+"]")
-			   if(t>0){
-			   //APP - Morte
-			   xpath = '//*[@id="x_app_morte"]';
-			   preencheXpath(xpath,item[29].trim(), 0);
-			   commandTAB(xpath)
-			   }
-			   
-			   t = Integer.parseInt(item[30].replace("{", ""))
-			   System.out.println("APP - Invalidez ["+t+"]")
-			   if(t>0){
-			   //APP - Invalidez
-			   xpath = '//*[@id="x_app_invalidez"]';
-			   preencheXpath(xpath,item[30].trim(), 0);
-			   commandTAB(xpath)
-			   }
-			   
-			   //Vidros, Lant., Faróis e Retr.
-			   selecionaItemLista(validaValorVidroContratado(item[31]), '//*[@id="x_vidros"]', 'option');
-			   //Acessórios gerais
-			   xpath = '//*[@id="x_aces_gerais"]';
-			   t = Integer.parseInt(item[32])
-			   System.out.println(t)
-			   if(t>0){ preencheXpath(xpath ,item[32], 0);
-			   commandTAB(xpath)}
-			   //Blindagem
-			   xpath = '//*[@id="x_blindagem"]';
-			   t = item[33].length()
-			   System.out.println(t)
-			   if(t>0){preencheXpath(xpath , item[33], 0);
-			   commandTAB(xpath)}
-			   //Assistência 24 horas
-			   selecionaItemLista(validaValorContratadoAss24hs(item[34]), '//*[@id="x_assist24h"]', 'option');
-			   //Carro Reserva
-			   selecionaItemLista(validaValorContratadoCarroReserva(item[35]), '//*[@id="x_carro_reserva"]', 'option');
-			   //Aplicar Configuração
-			   clicarEmElementoDaTela('//*[@id="o_3"]', 0);
-			   WebUI.delay(10);
-			   String msg = pegaMSGAlerta();
-			   System.out.println("["+msg+"]")
-			   System.out.println()
-			   okAlerta();
-			   WebUI.delay(10);
-			   //Avançar
-			   clicarEmElementoDaTela('//*[@id="o_6"]', 3);
-			   WebUI.delay(10);
-			   System.out.println()
-			   
-			   erroTelaPantallaEspecificaPorDefinir()
+				List<String> item = new ArrayList<>();
+				lista( item , i)
+				item[15]=regrasDeSinistros(item[0], item[2], item[15], item[5], item[6]);
+				item[42]="Não";
+				item[43]="1 - Próprios (PJ)";
+				item[44]="por Itens"
+				item[45]="N"
+				item[46]= regrasDeCoberturasDeGastosDefesa(item[37], item[27], item[28]);
+				System.out.println("INDEX ["+i+"] ITEM ["+item[2]+"] APOLICE ["+item[1]+"] CHASSI ["+item[13]+"]")
+				WebUI.delay(5);
+				//Valor de referência
+				int v = Integer.parseInt(item[17])
+				System.out.println("Valor de referência ["+v+"]")
+				//Filtro
+				selecionaItemLista(item[39], '//*[@id="x_filtro"]', 'option');
+				//Seleciona item
+				selecionaItemLista(item[2].toString(), '//*[@id="coberturasSectionContent"]/table/tbody/tr/td[1]/table/tbody/tr[3]/td/table/tbody/tr[1]/td/table/tbody/tr/td[2]/table', 'option');
+				//TIPO COBERTURA CASCO
+				int t = Integer.parseInt(item[23])
+				System.out.println(t)
+				if(t==0){
+					//Contrata Casco e(ou) Val. Determinado
+					selecionaItemLista("Não", '//*[@id="x_val_det"]', 'option');
+					//FIPE
+					selecionaItemLista("0", '//*[@id="x_perc_fipe"]', 'option');
+					//selecionaItemListaAtributo("O",'//*[@id="x_perc_fipe"]' , 'option', 'value' )
+				} else {
+
+					//FIPE
+					regraFipe(item, v)
+					//FRANQUIA
+					selecionaItemLista(tipoFranquia(item[25]), '//*[@id="x_tipo_franquia"]', 'option');
+				}
+
+				//RCF - Danos Materiais
+				selecionaItemLista(CurrencyMonetary.formataValorMonetario(item[26]).trim(), '//*[@id="x_danos_materiais"]', 'option');
+				//RCF - Danos Corporais
+				selecionaItemLista(CurrencyMonetary.formataValorMonetario(item[27]).trim(), '//*[@id="x_danos_corporais"]', 'option');
+				//RCF - Danos Morais e Estéticos
+				selecionaItemLista(CurrencyMonetary.formataValorMonetario(item[28]).trim(), '//*[@id="x_danos_morais"]', 'option');
+
+				t = Integer.parseInt(item[29])
+				System.out.println("APP - Morte ["+t+"]")
+				if(t>0){
+					//APP - Morte
+					xpath = '//*[@id="x_app_morte"]';
+					preencheXpath(xpath,item[29].trim(), 0);
+					commandTAB(xpath)
+				}
+
+				t = Integer.parseInt(item[30].replace("{", ""))
+				System.out.println("APP - Invalidez ["+t+"]")
+				if(t>0){
+					//APP - Invalidez
+					xpath = '//*[@id="x_app_invalidez"]';
+					preencheXpath(xpath,item[30].trim(), 0);
+					commandTAB(xpath)
+				}
+
+				//Vidros, Lant., Faróis e Retr.
+				selecionaItemLista(validaValorVidroContratado(item[31]), '//*[@id="x_vidros"]', 'option');
+				//Acessórios gerais
+				xpath = '//*[@id="x_aces_gerais"]';
+				t = Integer.parseInt(item[32])
+				System.out.println(t)
+				if(t>0){ preencheXpath(xpath ,item[32], 0);
+					commandTAB(xpath)}
+				//Blindagem
+				xpath = '//*[@id="x_blindagem"]';
+				t = item[33].length()
+				System.out.println(t)
+				if(t>0){preencheXpath(xpath , item[33], 0);
+					commandTAB(xpath)}
+				//Assistência 24 horas
+				selecionaItemLista(validaValorContratadoAss24hs(item[34]), '//*[@id="x_assist24h"]', 'option');
+				//Carro Reserva
+				selecionaItemLista(validaValorContratadoCarroReserva(item[35]), '//*[@id="x_carro_reserva"]', 'option');
+				//Aplicar Configuração
+				clicarEmElementoDaTela('//*[@id="o_3"]', 0);
+				WebUI.delay(10);
+				String msg = pegaMSGAlerta();
+				System.out.println("["+msg+"]")
+				System.out.println()
+				okAlerta();
+				WebUI.delay(10);
+				//Avançar
+				clicarEmElementoDaTela('//*[@id="o_6"]', 3);
+				WebUI.delay(10);
+				System.out.println()
+
+				erroTelaPantallaEspecificaPorDefinir()
 			}
-	   }
+		}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 */
@@ -1294,7 +1589,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		String xpath='//*[@id="gridCoberturasItensContent"]/div[1]/table'
 		selecionaListaDeElementos(xpath,tag)
 		for(int i = 0; i < listOfElements.size(); i++){
-		//	System.err.println("FOUND ["+i+"] ["+listOfElements[i].getText()+"] ["+listOfElements[i].getAttribute(attrib)+"]")
+			//	System.err.println("FOUND ["+i+"] ["+listOfElements[i].getText()+"] ["+listOfElements[i].getAttribute(attrib)+"]")
 			if(listOfElements[i].getAttribute(attrib).equals("background-color: transparent;".toString())){
 				System.err.println("FOUND ["+i+"] ["+listOfElements[i].getAttribute(attrib)+"]")
 				//Avançar
@@ -1302,7 +1597,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 			}
 		}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param item
@@ -1321,7 +1616,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 			System.out.println()
 			//Incluir item
 			clicarEmElementoDaTela('//*[@id="incluirItem"]/table/tbody/tr[1]/td/table/tbody/tr/td[2]', 0);
-			//Classe de Bonus 
+			//Classe de Bonus
 			//regrasClasseBonus(item);
 			selecionaItemLista(StringFormatter.removeZeroDoInicioDeNumeroString(item[15]), '//*[@id="x_classeBonus"]', 'option');
 			//Chasse
@@ -1331,48 +1626,48 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 			//Lupa
 			clicarEmElementoDaTela('//*[@id="consultarChassi"]', 0);
 			System.out.println()
-			
-			
+
+
 			//Clique na linha para escolher o veículo desejado...
 			if(!listaDeModelos(item)){
-			//Valor de referência
-			v = Integer.parseInt(item[19])
-			System.out.println("Valor de referência ["+v+"]")
-			
+				//Valor de referência
+				v = Integer.parseInt(item[19])
+				System.out.println("Valor de referência ["+v+"]")
+
 			} else {
-			  System.out.println()
-			  modelo = selecionaPrimeiroItemListaDuploClick('//*[@id="tbodylistaVeiculos"]', 'tr')
-			  alerta = "Versão do veículo não localizada. Foi selecionada a primeira opção da lista.: "+modelo;
-			  itemUmSelecionado = true
-			  enviado = true;
+				System.out.println()
+				modelo = selecionaPrimeiroItemListaDuploClick('//*[@id="tbodylistaVeiculos"]', 'tr')
+				alerta = "Versão do veículo não localizada. Foi selecionada a primeira opção da lista.: "+modelo;
+				itemUmSelecionado = true
+				enviado = true;
 			}
-			
-			
+
+
 			String VDX
 			if (!item[23].toString().contains(",")) {
 				w = Integer.parseInt(item[23])
 			} else {
-			  VDX = item[23]
+				VDX = item[23]
 			}
-			
+
 			System.out.println("Valor de referência COB Casco  VD ["+w+" "+VDX+"]")
 			if(v==9995200 || v==999005200){
-			   xpath = '//*[@id="x_valorReferencia"]';
-			   if(w==0){
-				  preencheXpath(xpath, "1000", 0);
-				  commandTAB(xpath)
-			   } else if(w>0){
-				  if(VDX.toString().equals("null")){
-					 String VD = Integer.toString(w)
-					 preencheXpath(xpath, ajusteRefCobCascoVD(VD), 0);
-					 commandTAB(xpath)
-				  } else {
-					preencheXpath(xpath, VDX, 0);
+				xpath = '//*[@id="x_valorReferencia"]';
+				if(w==0){
+					preencheXpath(xpath, "1000", 0);
 					commandTAB(xpath)
-				  }
-			  }
+				} else if(w>0){
+					if(VDX.toString().equals("null")){
+						String VD = Integer.toString(w)
+						preencheXpath(xpath, ajusteRefCobCascoVD(VD), 0);
+						commandTAB(xpath)
+					} else {
+						preencheXpath(xpath, VDX, 0);
+						commandTAB(xpath)
+					}
+				}
 			}
-			
+
 			//Zero km
 			selecionaItemLista(zeroKM(item[45]), '//*[@id="x_zeroKMFrota"]', 'option');
 			//Estado
@@ -1400,109 +1695,109 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 					//Avançar
 					clicarEmElementoDaTela('//*[@id="o_4"]', 0);
 				}
-				
+
 			} catch (Exception e){}
-	
+
 			if(alerta.contains(" Houve um erro.")){
 				fecharJanelaAtual(1)
 				alteraJanejaGenerica(0, 0)
 				System.out.println()
 				fluxoCompletoCotacaoRenovacaoInternaOperacaoRecursivo('CotacaoRenovacaoInterna',"PRD",item[1])
-				
+
 			} else {
-			
-			  WebUI.delay(15);
-			  System.out.println(item[2])
-			  //Filtro
-			  selecionaItemLista(item[44], '//*[@id="x_filtro"]', 'option');
-			  //Seleciona item
-			  selecionaItemLista(item[2].toString(), '//*[@id="coberturasSectionContent"]/table/tbody/tr/td[1]/table/tbody/tr[3]/td/table/tbody/tr[1]/td/table/tbody/tr/td[2]/table', 'option');
-			
-			  //TIPO COBERTURA CASCO
-			  int t = Integer.parseInt(item[24])
-		
-			  System.out.println(t)
-			  if(t==0){
-				//Contrata Casco e(ou) Val. Determinado
-				selecionaItemLista("Não", '//*[@id="x_val_det"]', 'option');
-				//FIPE
-				selecionaItemLista("0", '//*[@id="x_perc_fipe"]', 'option');
-				//selecionaItemListaAtributo("O",'//*[@id="x_perc_fipe"]' , 'option', 'value' )
-			  } else {
-			    //FIPE
-			    regraFipe(item, v)
-			    //FRANQUIA
-			    selecionaItemLista(tipoFranquia(item[26]), '//*[@id="x_tipo_franquia"]', 'option');
-			  }
-			
-			  //RCF - Danos Materiais
-			  selecionaItemLista(CurrencyMonetary.formataValorMonetario(item[27]).trim(), '//*[@id="x_danos_materiais"]', 'option');
-			  //RCF - Danos Corporais
-			  selecionaItemLista(CurrencyMonetary.formataValorMonetario(item[28]).trim(), '//*[@id="x_danos_corporais"]', 'option');
-			  //Gastos com Defesa
-			  selecionaItemListaAtributo(item[46], '//*[@id="x_gastos_defesa"]', 'option', "value");
-			  //RCF - Danos Morais e Estéticos
-			  selecionaItemLista(CurrencyMonetary.formataValorMonetario(item[29]).trim(), '//*[@id="x_danos_morais"]', 'option');
-			
-			  t = Integer.parseInt(item[30])
-			  System.out.println("APP - Morte ["+t+"]")
-			  if(t>0){
-			    //APP - Morte
-			    xpath = '//*[@id="x_app_morte"]';
-			    preencheXpath(xpath,item[30].trim(), 0);
-			    commandTAB(xpath)
-			  }
-			
-			  t = Integer.parseInt(item[31].replace("{", ""))
-			  System.out.println("APP - Invalidez ["+t+"]")
-			  if(t>0){
-			    //APP - Invalidez
-			    xpath = '//*[@id="x_app_invalidez"]';
-			    preencheXpath(xpath,item[31].trim(), 0);
-			    commandTAB(xpath)
-			  }
-			
-			  //Vidros, Lant., Faróis e Retr.
-			  selecionaItemLista(validaValorVidroContratado(item[32]), '//*[@id="x_vidros"]', 'option');
-			  //Acessórios gerais
-			  xpath = '//*[@id="x_aces_gerais"]';
-			  t = Integer.parseInt(item[33])
-			  System.out.println(t)
-			  if(t>0){ preencheXpath(xpath, item[33], 0);
-			    commandTAB(xpath)}
-			  //Blindagem
-			  xpath = '//*[@id="x_blindagem"]';
-			  t = item[34].length()
-			  System.out.println(t)
-			  if(t>0){preencheXpath(xpath, item[34], 0);
-			  commandTAB(xpath)}
-			  //Assistência 24 horas
-			  selecionaItemLista(validaValorContratadoAss24hs(item[35]), '//*[@id="x_assist24h"]', 'option');
-			  //Carro Reserva
-			  selecionaItemLista(validaValorContratadoCarroReserva(item[36]), '//*[@id="x_carro_reserva"]', 'option');
-			  //Aplicar Configuração
-			  clicarEmElementoDaTela('//*[@id="o_3"]', 0);
-			  WebUI.delay(15);
-			  String msg = pegaMSGAlerta();
-			  System.out.println("["+msg+"]")
-			  System.out.println()
-			  okAlerta();
-			  WebUI.delay(25)
-			  //Voltar
-			  clicarEmElementoDaTela('//*[@id="o_5"]', 0);
-			  System.out.println()
-			  if(itemUmSelecionado){
-			     alerta = "Versão do veículo não localizada. Foi selecionada a primeira opção da lista.: "+modelo;
-			  } else {
-			     alerta = "Cobertura gravada conforme escolhido"
-				 enviado = true;
-			  }
-			  enviado = true;
+
+				WebUI.delay(15);
+				System.out.println(item[2])
+				//Filtro
+				selecionaItemLista(item[44], '//*[@id="x_filtro"]', 'option');
+				//Seleciona item
+				selecionaItemLista(item[2].toString(), '//*[@id="coberturasSectionContent"]/table/tbody/tr/td[1]/table/tbody/tr[3]/td/table/tbody/tr[1]/td/table/tbody/tr/td[2]/table', 'option');
+
+				//TIPO COBERTURA CASCO
+				int t = Integer.parseInt(item[24])
+
+				System.out.println(t)
+				if(t==0){
+					//Contrata Casco e(ou) Val. Determinado
+					selecionaItemLista("Não", '//*[@id="x_val_det"]', 'option');
+					//FIPE
+					selecionaItemLista("0", '//*[@id="x_perc_fipe"]', 'option');
+					//selecionaItemListaAtributo("O",'//*[@id="x_perc_fipe"]' , 'option', 'value' )
+				} else {
+					//FIPE
+					regraFipe(item, v)
+					//FRANQUIA
+					selecionaItemLista(tipoFranquia(item[26]), '//*[@id="x_tipo_franquia"]', 'option');
+				}
+
+				//RCF - Danos Materiais
+				selecionaItemLista(CurrencyMonetary.formataValorMonetario(item[27]).trim(), '//*[@id="x_danos_materiais"]', 'option');
+				//RCF - Danos Corporais
+				selecionaItemLista(CurrencyMonetary.formataValorMonetario(item[28]).trim(), '//*[@id="x_danos_corporais"]', 'option');
+				//Gastos com Defesa
+				selecionaItemListaAtributo(item[46], '//*[@id="x_gastos_defesa"]', 'option', "value");
+				//RCF - Danos Morais e Estéticos
+				selecionaItemLista(CurrencyMonetary.formataValorMonetario(item[29]).trim(), '//*[@id="x_danos_morais"]', 'option');
+
+				t = Integer.parseInt(item[30])
+				System.out.println("APP - Morte ["+t+"]")
+				if(t>0){
+					//APP - Morte
+					xpath = '//*[@id="x_app_morte"]';
+					preencheXpath(xpath,item[30].trim(), 0);
+					commandTAB(xpath)
+				}
+
+				t = Integer.parseInt(item[31].replace("{", ""))
+				System.out.println("APP - Invalidez ["+t+"]")
+				if(t>0){
+					//APP - Invalidez
+					xpath = '//*[@id="x_app_invalidez"]';
+					preencheXpath(xpath,item[31].trim(), 0);
+					commandTAB(xpath)
+				}
+
+				//Vidros, Lant., Faróis e Retr.
+				selecionaItemLista(validaValorVidroContratado(item[32]), '//*[@id="x_vidros"]', 'option');
+				//Acessórios gerais
+				xpath = '//*[@id="x_aces_gerais"]';
+				t = Integer.parseInt(item[33])
+				System.out.println(t)
+				if(t>0){ preencheXpath(xpath, item[33], 0);
+					commandTAB(xpath)}
+				//Blindagem
+				xpath = '//*[@id="x_blindagem"]';
+				t = item[34].length()
+				System.out.println(t)
+				if(t>0){preencheXpath(xpath, item[34], 0);
+					commandTAB(xpath)}
+				//Assistência 24 horas
+				selecionaItemLista(validaValorContratadoAss24hs(item[35]), '//*[@id="x_assist24h"]', 'option');
+				//Carro Reserva
+				selecionaItemLista(validaValorContratadoCarroReserva(item[36]), '//*[@id="x_carro_reserva"]', 'option');
+				//Aplicar Configuração
+				clicarEmElementoDaTela('//*[@id="o_3"]', 0);
+				WebUI.delay(15);
+				String msg = pegaMSGAlerta();
+				System.out.println("["+msg+"]")
+				System.out.println()
+				okAlerta();
+				WebUI.delay(25)
+				//Voltar
+				clicarEmElementoDaTela('//*[@id="o_5"]', 0);
+				System.out.println()
+				if(itemUmSelecionado){
+					alerta = "Versão do veículo não localizada. Foi selecionada a primeira opção da lista.: "+modelo;
+				} else {
+					alerta = "Cobertura gravada conforme escolhido"
+					enviado = true;
+				}
+				enviado = true;
 			}
 		} catch (Exception e){}
 		return enviado;
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @return
@@ -1511,17 +1806,17 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		boolean b = false;
 		try{
 			WebUI.delay(10);
-		   tela = recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0);
-		   if(tela.contains("PANTALLA ESPECIFICA POR DEFINIR")){
-			  fecharJanelaAtual(1)
-			  alteraJanejaGenerica(0, 0)
-			  erroTela = true;
-			  b = true;
-		   }
+			tela = recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0);
+			if(tela.contains("PANTALLA ESPECIFICA POR DEFINIR")){
+				fecharJanelaAtual(1)
+				alteraJanejaGenerica(0, 0)
+				erroTela = true;
+				b = true;
+			}
 		} catch (Exception e){}
 		return b;
 	}
-	
+
 	/**
 	 *
 	 * @param item
@@ -1532,10 +1827,10 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		if( v==9995200 && item[24].equals("1")){
 			selecionaItemLista("100", '//*[@id="x_perc_fipe"]', 'option');
 		} else {
-		  selecionaItemLista(formataFIPE(item[25]), '//*[@id="x_perc_fipe"]', 'option');
+			selecionaItemLista(formataFIPE(item[25]), '//*[@id="x_perc_fipe"]', 'option');
 		}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param formulario
@@ -1543,51 +1838,51 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 	 */
 	public static tabelaDePrecos(List<String> registros){
 		try{
-		System.out.println()
-		if(!enviado){
-			WebUI.delay(10);
-			alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
-			if(!alertListBlocList(alerta)){
-				tela = recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0)
-				System.out.println()
-				if(tela.contains("TABELA DE PREÇOS")){
+			System.out.println()
+			if(!enviado){
+				WebUI.delay(10);
+				alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
+				if(!alertListBlocList(alerta)){
+					tela = recuperaValor( '//*[@id="cellAppPromptHeaderArea"]', 'innerText', 0)
 					System.out.println()
-					//COMISSÃO
-					String c = recuperaValor( '//*[@id="ComisionamientoBean$porcComision"]', 'value', 0).replaceAll(",00", "")
-					int comRec = Integer.parseInt(c);
-					int comBas = Integer.parseInt(registros[13].toString().replaceAll(",00", ""));
-					System.out.println("comRec ["+comRec+"] comBas ["+comBas+"]")
-					if(comRec!=comBas){
-					   xpath = '//*[@id="ComisionamientoBean$porcComision"]'
-					   limpaCampo(xpath, 0)
-					   preencheXpath(xpath,registros[13].trim(), 0);
-					   //CALCULAR
-					   clicarEmElementoDaTela('//*[@id="btnCalcular"]', 0);
+					if(tela.contains("TABELA DE PREÇOS")){
+						System.out.println()
+						//COMISSÃO
+						String c = recuperaValor( '//*[@id="ComisionamientoBean$porcComision"]', 'value', 0).replaceAll(",00", "")
+						int comRec = Integer.parseInt(c);
+						int comBas = Integer.parseInt(registros[13].toString().replaceAll(",00", ""));
+						System.out.println("comRec ["+comRec+"] comBas ["+comBas+"]")
+						if(comRec!=comBas){
+							xpath = '//*[@id="ComisionamientoBean$porcComision"]'
+							limpaCampo(xpath, 0)
+							preencheXpath(xpath,registros[13].trim(), 0);
+							//CALCULAR
+							clicarEmElementoDaTela('//*[@id="btnCalcular"]', 0);
+						}
+						//Malerta = tela.replaceAll("[TABELA DE PREÇOS :", "");
+						operacao = StringFormatter.nextStop(tela, "AUTOMOVEL", 0).replaceAll("[\\[\\]]", "");
+						alerta= "Itens adicionados"
+						System.out.println("["+alerta+"] ["+operacao+"]")
+						//MENU
+						selecionaItemLista("Menu", '//*[@id="tableOptMenu_"]', 'td');
+						fecharJanelaAtual(1)
+						alteraJanejaGenerica(0, 0)
+						enviado = true;
 					}
-					//Malerta = tela.replaceAll("[TABELA DE PREÇOS :", "");
-					operacao = StringFormatter.nextStop(tela, "AUTOMOVEL", 0).replaceAll("[\\[\\]]", "");
-					alerta= "Itens adicionados"
-					System.out.println("["+alerta+"] ["+operacao+"]")
-					//MENU
-					selecionaItemLista("Menu", '//*[@id="tableOptMenu_"]', 'td');
+				} else {
 					fecharJanelaAtual(1)
 					alteraJanejaGenerica(0, 0)
-					enviado = true;
+					enviado = false;
 				}
-			} else {
+			}
+			System.out.println("Erro Tabela de preços ["+alerta+"] ["+enviado+"]")
+		} catch (Exception e){
 			fecharJanelaAtual(1)
 			alteraJanejaGenerica(0, 0)
 			enviado = false;
-			}
-		}
-		  System.out.println("Erro Tabela de preços ["+alerta+"] ["+enviado+"]")
-		} catch (Exception e){
-		  fecharJanelaAtual(1)
-		  alteraJanejaGenerica(0, 0)
-		  enviado = false;
 		}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param telaAtual
@@ -1604,21 +1899,21 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		}
 		System.out.println("SAINDO DO RECURSIVO...")
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param f
 	 * @return
 	 */
 	public static String validaValorVidroContratado(String f){
-	Map<String, String> seguro = new HashMap<String, String>();
+		Map<String, String> seguro = new HashMap<String, String>();
 		seguro.put("00",'Não Contratado');
 		seguro.put("01",'Vidros Plano 1');
 		seguro.put("02",'Vidros Plano 2');
 		seguro.put("03",'Vidro Blindado');
 		return seguro.get(f).toString();
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param f
@@ -1632,7 +1927,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		seguro.put("30",'30 dias');
 		return seguro.get(f).toString();
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param f
@@ -1646,7 +1941,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		seguro.put("03",'Plano 3');
 		return seguro.get(f).toString();
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param f
@@ -1660,7 +1955,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		seguro.put("7",'Especial');
 		return seguro.get(f).toString();
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param item
@@ -1674,17 +1969,17 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 			tela = recuperaValor( '//*[@id="myModal"]/div/h3', 'innerText', 0);
 			if(listaDeTelas(tela)){
 				System.out.println()
-			  //Versão
-			  if(selecionaItemListaDuploClick(item[21], '//*[@id="tbodylistaVeiculos"]', 'tr')){
-				WebUI.delay(2);
-				fechaAlerta();
-				b = true
-			  }
+				//Versão
+				if(selecionaItemListaDuploClick(item[21], '//*[@id="tbodylistaVeiculos"]', 'tr')){
+					WebUI.delay(2);
+					fechaAlerta();
+					b = true
+				}
 			}
 		}catch (Exception e){}
 		return b;
 	}
-	
+
 	/**
 	 * @author T_DCDias
 	 * @return
@@ -1706,12 +2001,12 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 				b = false;
 				break
 			} else {
-			  b = true;
+				b = true;
 			}
 		}
 		return b;
 	}
-	
+
 	/**
 	 * @author T_DCDias
 	 * @return
@@ -1756,10 +2051,10 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 						break
 					}
 				}
-		   }
+			}
 		} catch (Exception e){}
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param tipoAba
@@ -1772,27 +2067,27 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 	 */
 	public static enviaEmailCotacaoRenovacaoInterna(String tipoAba, Duration timeLapnse, String dataInicio, String dataFinal, String horaInicial, String horaFinal){
 		System.out.println()
-	 try{
-		 if(!validaDados(cellCheck)){
-			String pathTxtEmailConfig = "C:\\Users\\Public\\RPA_ALLIANZ\\Emails\\AutoFrota\\CotacaoRenovacaoInterna\\ConfiguracoesCotacaoRenovacaoInterna.txt";
-			lerConfigurações(pathTxtEmailConfig)
-			System.out.println(pathTxtEmail)
-			String emaildestination = StringFormatter.formatterEmailDestination(FileInput.readFile(pathTxtEmail));
-			// FORMATA SAIDA DO TEMPO DE EXECUÇÃO
-			long segds = timeLapnse.toSeconds();
-			String hours = timeLapnse.toHours()+"h "+
+		try{
+			if(!validaDados(cellCheck)){
+				String pathTxtEmailConfig = "C:\\Users\\Public\\RPA_ALLIANZ\\Emails\\AutoFrota\\CotacaoRenovacaoInterna\\ConfiguracoesCotacaoRenovacaoInterna.txt";
+				lerConfigurações(pathTxtEmailConfig)
+				System.out.println(pathTxtEmail)
+				String emaildestination = StringFormatter.formatterEmailDestination(FileInput.readFile(pathTxtEmail));
+				// FORMATA SAIDA DO TEMPO DE EXECUÇÃO
+				long segds = timeLapnse.toSeconds();
+				String hours = timeLapnse.toHours()+"h "+
 						timer.converteMinutos(timeLapnse.toHours(), timeLapnse.toMinutes())+"m "+
 						timer.converteSegundos(timeLapnse.toMinutes(),segds)+"s";
-			// ENVIO DE E-MAIL
-			//DADOS DO DOCUMENTO
-			initDataFiles();
-			// ENVIA E-MAIL DINAMICO
-			emailDinamico.enviaEmailDinamico(sender, emaildestination, tipoAba, path, docName, emailDinamico.listaDeAlertas(data, cellCheckAlert)  , hours, horaInicial, horaFinal,  GetHost.getHostname() , dataInicio, dataFinal, "" );
-			FileInput.deletaArquivoPdf(pathFile);
-		 }
-	  } catch (Exception e){}
+				// ENVIO DE E-MAIL
+				//DADOS DO DOCUMENTO
+				initDataFiles();
+				// ENVIA E-MAIL DINAMICO
+				emailDinamico.enviaEmailDinamico(sender, emaildestination, tipoAba, path, docName, emailDinamico.listaDeAlertas(data, cellCheckAlert)  , hours, horaInicial, horaFinal,  GetHost.getHostname() , dataInicio, dataFinal, "" );
+				FileInput.deletaArquivoPdf(pathFile);
+			}
+		} catch (Exception e){}
 	}
-	
+
 	/**
 	 * @author be54955
 	 * @param aba
@@ -1806,7 +2101,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 			WebUI.delay(10);
 		} catch (Exception e){}
 	}
-	
+
 	/**
 	 * @author ALZ_ServiceQA
 	 * @param sinistro
@@ -1825,7 +2120,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 
 		return registros
 	}
-	
+
 	/**
 	 * @author ALZ_ServiceQA
 	 * @param sinistro
@@ -1843,8 +2138,8 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		}
 		return registros
 	}
-	
-	
+
+
 	/**
 	 * @author ALZ_ServiceQA
 	 * @param sinistro
@@ -1863,7 +2158,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 
 		return registros
 	}
-	
+
 	/**
 	 * @author T_DCDias
 	 * @return
@@ -1872,7 +2167,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		data = findTestData(testDataPath)
 		path = data.sourceUrl
 	}
-	
+
 	/**
 	 * @author T_DCDias
 	 * @return
@@ -1881,7 +2176,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		dataOperacao = findTestData(testDataPath)
 		path = dataOperacao.sourceUrl
 	}
-	
+
 	/**
 	 * @author T_DCDias
 	 * @return
@@ -1889,9 +2184,9 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 	public static initDataFilesListaSinistros(){
 		dataOperacaoSinistros = findTestData(testDataSinistroPath)
 	}
-	
-	
-	
+
+
+
 	/**
 	 * @author T_DCDias
 	 * @param tipoAba
@@ -1910,7 +2205,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		System.err.println('Data ['+value+']')
 		return value
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param tipo
@@ -1923,7 +2218,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		process.put('OutrasOperações', '//*[@id="tipoDeSeleccion2"]');
 		return process.get(tipo.toString());
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @return
@@ -1935,7 +2230,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		}
 		return b;
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param tipo
@@ -1948,7 +2243,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		process.put('N', 'Não');
 		return process.get(tipo.toString());
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param tipo
@@ -1964,7 +2259,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		process.put('11000', '110');
 		return process.get(tipo.toString());
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param v
@@ -1989,14 +2284,14 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		for(int i = l.size(); i--;  i<0   ){
 			System.out.println("["+i+"] ["+l[i]+"]")
 			strb.append(l[i])
-			
+
 		}
 		System.out.println("\n")
 		s=strb.toString();
 		System.out.println(s)
 		return s;
 	}
-	
+
 	/**
 	 * @author Alz_sup54955
 	 * @param alert
@@ -2021,7 +2316,7 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 		System.out.println("\nAlert ["+r+"]")
 		return  r
 	}
-	
+
 	/**
 	 * @author ALZ_SUP54955
 	 * @param item
@@ -2033,13 +2328,13 @@ public class CotacaoRenovacaoInternaFuncionalidades extends rpaCommands{
 			if(bonus==10){
 				selecionaItemLista(StringFormatter.removeZeroDoInicioDeNumeroString(item[15]), '//*[@id="x_classeBonus"]', 'option');
 			} else {
-			  int novoBonus = bonus+1;
-			  selecionaItemLista(StringFormatter.removeZeroDoInicioDeNumeroString( String.valueOf(novoBonus) ), '//*[@id="x_classeBonus"]', 'option');
+				int novoBonus = bonus+1;
+				selecionaItemLista(StringFormatter.removeZeroDoInicioDeNumeroString( String.valueOf(novoBonus) ), '//*[@id="x_classeBonus"]', 'option');
 			}
 		} else {
-		  selecionaItemLista(StringFormatter.removeZeroDoInicioDeNumeroString(item[15]), '//*[@id="x_classeBonus"]', 'option');
+			selecionaItemLista(StringFormatter.removeZeroDoInicioDeNumeroString(item[15]), '//*[@id="x_classeBonus"]', 'option');
 		}
 	}
-	
-	
+
+
 }

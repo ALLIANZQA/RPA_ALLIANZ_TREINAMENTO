@@ -44,8 +44,9 @@ public class EmissaoResidencia extends rpaCommands{
 
 		//Loga
 		WebUI.click(findTestObject('PageResidencia/0_Page_Inicio/strong_Login'))
-		WebUI.setText(findTestObject('PageResidencia/1_Page_Login SSO/input_Usurio__58_login'), 'BE00151')
-		WebUI.setEncryptedText(findTestObject('PageResidencia/1_Page_Login SSO/input_Senha__58_password'), 'ERLccQBG54wWQoFPVjwJ4w==')
+		
+		realizaLoginIntraNetProducaoCommands("EmissaoResidencia");
+		
 		WebUI.click(findTestObject('PageResidencia/1_Page_Login SSO/input_Senha_botonSubmitFormula'))
 
 		//Navega - Menus

@@ -4,6 +4,40 @@
    <name>select_1    2    3    4    5</name>
    <tag></tag>
    <elementGuidId>7acec34f-cbd3-4f5f-ba14-2e2145918725</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>BASIC</key>
+         <value>//select[@id = 'ParrillaBean$numFracciones' and @name = 'ParrillaBean$numFracciones' and @onchange = 'validarNumFracciones()' and (text() = '
+    1
+    2
+    3
+    4
+    5
+    6
+    7
+    8
+    9
+    10
+    11
+    12
+
+' or . = '
+    1
+    2
+    3
+    4
+    5
+    6
+    7
+    8
+    9
+    10
+    11
+    12
+
+')]</value>
+      </entry>
+   </selectorCollection>
    <selectorMethod>BASIC</selectorMethod>
    <useRalativeImagePath>false</useRalativeImagePath>
    <webElementProperties>
@@ -28,7 +62,7 @@
       <value>ParrillaBean$numFracciones</value>
    </webElementProperties>
    <webElementProperties>
-      <isSelected>false</isSelected>
+      <isSelected>true</isSelected>
       <matchCondition>equals</matchCondition>
       <name>onchange</name>
       <type>Main</type>
@@ -71,6 +105,8 @@
     8
     9
     10
+    11
+    12
 
 </value>
    </webElementProperties>

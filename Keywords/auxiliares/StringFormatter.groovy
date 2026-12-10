@@ -822,7 +822,7 @@ public class StringFormatter {
 		}
 		return l;
 	}
-	
+
 	/**
 	 * @author ALZ_SUP54955
 	 * @param linha
@@ -841,7 +841,7 @@ public class StringFormatter {
 		int totalPalavras = 0;
 		while (scanner.hasNext()) {
 			String palavra = scanner.next();
-		//	System.out.println("["+totalPalavras+"] ["+palavra+"]");
+			//	System.out.println("["+totalPalavras+"] ["+palavra+"]");
 			mapWrds.put(totalPalavras,palavra);
 			totalPalavras++;
 		}
@@ -850,7 +850,7 @@ public class StringFormatter {
 			scannerList.add(mapWrds.get(x));
 		}
 		System.out.println("Total de palavras na scannlist: "+scannerList.size()+"\n");
-	    for(int x; x < scannerList.size(); x++){
+		for(int x; x < scannerList.size(); x++){
 			System.out.println("["+scannerList.get(x)+"]")
 			if(scannerList.get(x).contains(tipo)){
 				int i = x-antecessor;
@@ -860,14 +860,14 @@ public class StringFormatter {
 		}
 		return  sb.toString();
 	}
-	
-    /**
-     * @author ALZ_SUP54955
-     * @param linha
-     * @param antecessor
-     * @param a
-     * @return
-     */
+
+	/**
+	 * @author ALZ_SUP54955
+	 * @param linha
+	 * @param antecessor
+	 * @param a
+	 * @return
+	 */
 	public static int buscaComAntecessorSelecionavel(List<String> linha, String antecessor, int a ){
 		System.out.println("BUSCA COM ANTECESSOR SELECIONAVEL\n")
 		int l;
@@ -988,6 +988,33 @@ public class StringFormatter {
 		} else {
 			return true;
 		}
+	}
+	
+	public static String retornaLinha(List<String> linha, String path ){
+		System.out.println("BUSCA POR LINHA \n")
+		String texto;
+		for(int i = 0;i< linha.size();i++){
+			if(linha.get(i).contains(path)){
+			   // System.out.println("["+i+"] ["+linha.get(i)+"]")
+			   texto = linha.get(i);
+			   break;
+			  }
+		}
+		return texto;
+	}
+	
+	public static String retornaProximaLinha(List<String> linha, String path ){
+		System.out.println("BUSCA POR LINHA \n")
+		String texto;
+		for(int i = 0;i< linha.size();i++){
+			int x = i+1;
+			if(linha.get(i).contains(path)){
+			   // System.out.println("["+i+"] ["+linha.get(i)+"]")
+			   texto = linha.get(x);
+			   break;
+			  }
+		}
+		return texto;
 	}
 
 }

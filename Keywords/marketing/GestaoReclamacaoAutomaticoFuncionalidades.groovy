@@ -112,6 +112,7 @@ public class GestaoReclamacaoAutomaticoFuncionalidades extends rpaCommands{
 				init(aba,a);
 				for(int i = 1; i <= data.getRowNumbers(); i++) {
 					int j =  i - 1
+					System.out.println("Linha ["+j+"]")
 					enviado = true;
 					if (data.getValue(cellCheck, i).equals('Processar')) {
 						List<String> registros = new ArrayList<>();
@@ -425,10 +426,11 @@ public class GestaoReclamacaoAutomaticoFuncionalidades extends rpaCommands{
 					  preencheXpath('//*[@id="workflow-form"]/div[1]/div[4]/div[9]/div/div[1]/textarea', registros[cellNames.get("Texto da Reclamação")], 0)
 					  WebUI.delay(3);
 					  //Continuar
-					  clicarEmElementoDaTela('//*[@id="workflow-form"]/div[2]/button', 0);
+					  clicarEmElementoDaTela('/html/body/div/div[2]/form/div[2]/button', 0);
 					  WebUI.delay(20);
 					  System.out.println()
 					  if(!identificaCampoObrigatorioVazio()){
+						System.out.println()
 					    enviado = true;
 					    String txt = recuperaValor('//*[@id="root"]/div[2]/div[3]/div[1]/div[1]/div/span', 'innerText', 1)
 					    String id = retornaID();

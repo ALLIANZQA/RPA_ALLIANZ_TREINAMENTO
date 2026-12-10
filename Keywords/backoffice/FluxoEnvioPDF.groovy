@@ -167,8 +167,10 @@ public class FluxoEnvioPDF extends backofficeFuncionalidades{
 	 * @return
 	 */
 	public static fluxoEnvioEmail(String aba){
+		System.err.println()
 		carregalistaExcel(aba)
 		if(carregaDadosEmail()){
+			System.err.println(listaExcel.size())
 			listaExcel = removeCorretoresDuplicados( listaExcel)
 
 			//		for(int j = 0; j < listaExcel.size(); j++){

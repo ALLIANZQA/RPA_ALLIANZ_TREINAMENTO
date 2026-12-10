@@ -456,21 +456,23 @@ public class CancelamentoApolicesSicoobFuncionalidades extends rpaCommands{
 				//Pesquisar motivos
 				selecionaItemLista("Pesquisar motivos",'//*[@id="sectionPaginaCompletaSectionBar"]/table' , "div" )
 				//Motivo
-				WebUI.delay(1);
-				selecionaItemListaAtributo(registros[cellNames.get("MOTIVO DO CANCELAMENTO")],'//*[@id="div_motivo"]/tbody/tr/td/table/tbody/tr/td[2]/table', "option", "value" )
-				//Data
-				limpaCampo('//*[@id="fecha"]',0)
-			//	preencheXpath('//*[@id="fecha"]', registros[cellNames.get("DATA INÍCIO VIGÊNCIA")], 0);
-				
-				preencheXpath('//*[@id="fecha"]',calculaData(Integer.parseInt(registros[cellNames.get("Nº DA PARCELA")]), Double.parseDouble(registros[cellNames.get("VALOR")]) , Integer.parseInt(registros[cellNames.get("TOTAL DE PARCELAS")]) , registros[cellNames.get("DATA INÍCIO VIGÊNCIA")]  ), 0);
-				
-				
-				commandTAB('//*[@id="fecha"]');
-				//Anlar
-				selecionaItemLista("Anular",'//*[@id="sectionPaginaCompletaSectionBar"]/table' , "div" )
+				WebUI.delay(5);
 				alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
 				System.out.println("Alerta ["+alerta+"]")
 				if(!alertListBlocList(alerta)){
+				
+				   selecionaItemListaAtributo(registros[cellNames.get("MOTIVO DO CANCELAMENTO")],'//*[@id="div_motivo"]/tbody/tr/td/table/tbody/tr/td[2]/table', "option", "value" )
+				   //Data
+				   limpaCampo('//*[@id="fecha"]',0)
+			     //	preencheXpath('//*[@id="fecha"]', registros[cellNames.get("DATA INÍCIO VIGÊNCIA")], 0);
+				   System.out.println( calculaData(Integer.parseInt(registros[cellNames.get("Nº DA PARCELA")]), Double.parseDouble( registros[cellNames.get("VALOR")].replace(".", "").replace(",", ".").trim()  ) , Integer.parseInt(registros[cellNames.get("TOTAL DE PARCELAS")]) , registros[cellNames.get("DATA INÍCIO VIGÊNCIA")]  )  )
+				   preencheXpath('//*[@id="fecha"]', calculaData(Integer.parseInt(registros[cellNames.get("Nº DA PARCELA")]), Double.parseDouble(registros[cellNames.get("VALOR")].replace(".", "").replace(",", ".").trim() ) , Integer.parseInt(registros[cellNames.get("TOTAL DE PARCELAS")]) , registros[cellNames.get("DATA INÍCIO VIGÊNCIA")]  ), 0);
+				   commandTAB('//*[@id="fecha"]');
+				   //Anlar
+				   selecionaItemLista("Anular",'//*[@id="sectionPaginaCompletaSectionBar"]/table' , "div" )
+				   alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
+				   System.out.println("Alerta ["+alerta+"]")
+				   if(!alertListBlocList(alerta)){
 				
 					//Valor Estorno
 					limpaCampo('//*[@id="importeExtorno"]',0)
@@ -512,7 +514,7 @@ public class CancelamentoApolicesSicoobFuncionalidades extends rpaCommands{
 					}
 					
 					//Li e confirmo os valores apresentados.
-					clickXpath('//*[@id="chkConfirmacionValores"]', 0);
+					//clickXpath('//*[@id="chkConfirmacionValores"]', 0);
 					//Pesquisar motivos
 					selecionaItemLista("Confirmar cancelamento",'//*[@id="SectionCSectionBar"]/table' , "div" )
 					alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
@@ -523,13 +525,22 @@ public class CancelamentoApolicesSicoobFuncionalidades extends rpaCommands{
 					} else {
 					  enviado = false;
 					  status = "Processado";
+					  try{
+					  alerta = recuperaValor('//*[@id="sectionResumenConfirmacionContent"]/table/tbody/tr', 'innerText', 5)
+					  } catch (Exception e){}
+					  
 					  selecionaItemLista("Anulação",'//*[@id="tableOptMenu_"]' , "td" )
 					}
-				} else {
-				   enviado = false;
-				   status = "Processado";
-				   selecionaItemLista("Anulação",'//*[@id="tableOptMenu_"]' , "td" )
-				}
+				   } else {
+				     enviado = false;
+				     status = "Processado";
+				     selecionaItemLista("Anulação",'//*[@id="tableOptMenu_"]' , "td" )
+				   }
+			    } else {
+				  enviado = false;
+				  status = "Processado";
+				  selecionaItemLista("Anulação",'//*[@id="tableOptMenu_"]' , "td" )
+			    }
 			} else {
 				enviado = false
 				alerta="Tela "+tela+" não apresentada"
@@ -685,6 +696,7 @@ public class CancelamentoApolicesSicoobFuncionalidades extends rpaCommands{
 	 * @return
 	 */
 	public static String calculaData(int parcelasPagas, double valorAllianz, int parcala, String vencimento  ){
+		System.out.println()
 		String dtVencimento;
 		try {
 			System.out.println("Data de entrada: ["+vencimento+"] NU PARC ["+parcelasPagas+"] VALOR ["+valorAllianz+"] PARCELA ["+parcala+"]");

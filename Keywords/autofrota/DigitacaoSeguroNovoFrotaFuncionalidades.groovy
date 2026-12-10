@@ -37,6 +37,9 @@ import auxiliares.timer;
 import auxiliares.GetHost;
 import auxiliares.CurrencyMonetary;
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+
 public class DigitacaoSeguroNovoFrotaFuncionalidades extends rpaCommands{
 	
 	private static TestData data
@@ -529,24 +532,24 @@ public class DigitacaoSeguroNovoFrotaFuncionalidades extends rpaCommands{
 				 selecionaItemLista( registros[cellNames.get("TIPO DE SEGURO")], '//*[@id="DadosApolFrotaBean$tipoSeguro"]', 'option');
 				 try{
 				 //Seguradora Anterior
-				 selecionaTipoSelecao(registros[cellNames.get("SEGURADORA ANTERIOR")], '//*[@id="DadosApolFrotaBean$congenereAnt"]', 'option');
+				 selecionaTipoSelecao( registros[cellNames.get("SEGURADORA ANTERIOR")] , '//*[@id="DadosApolFrotaBean$congenereAnt"]', 'option');
 				 } catch (Exception e){}
 				 //Tipo de Transporte
-				 selecionaItemLista("Não se Aplica", '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$tipoDeTransporte"]', 'option');
+				 selecionaItemLista( ajusteTipoTransporta( registros[cellNames.get("TIPO DE TRANSPORTE")] ) , '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$tipoDeTransporte"]', 'option');
 				 //Carga Transportada 1
-				 selecionaItemLista("Não se aplica", '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$cargaTransportada1"]', 'option');
+				 selecionaItemLista( registros[cellNames.get("CARGA TRANSPORTADA 1")], '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$cargaTransportada1"]', 'option');
 				 //Carga Transportada 2
-				 selecionaItemLista("Não se aplica", '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$cargaTransportada2"]', 'option');
+				 selecionaItemLista( registros[cellNames.get("CARGA TRANSPORTADA 2")], '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$cargaTransportada2"]', 'option');
 				 //Carga Transportada 3
-				 selecionaItemLista("Não se aplica", '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$cargaTransportada3"]', 'option');
+				 selecionaItemLista( registros[cellNames.get("CARGA TRANSPORTADA 3")], '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$cargaTransportada3"]', 'option');
 				 //Em caso de viagem, onde os veículos pernoitam?
-				 selecionaItemLista(ajusteCargaTransportadaTres(registros[cellNames.get("CARGA TRANSPORTADA 3")] ) , '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$pernoiteDosVeiculos"]', 'option');
+				// selecionaItemLista(ajusteCargaTransportadaTres(registros[cellNames.get("EM CASO DE VIAGEM")] ) , '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$pernoiteDosVeiculos"]', 'option');
+				 selecionaItemLista(registros[cellNames.get("EM CASO DE VIAGEM")]  , '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$pernoiteDosVeiculos"]', 'option');
 				 //Qual a região de circulação mais frequente?
-				 selecionaTipoSelecao(registros[cellNames.get("QUAL A REGIÃO DE CIRCULAÇÃO")], '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$regiaoCirculacaoMaisFrequente"]', 'option');
+				 selecionaItemLista(registros[cellNames.get("QUAL A REGIÃO DE CIRCULAÇÃO")], '//*[@id="QuestionarioAvaliacaoRiscoFrotaBean$regiaoCirculacaoMaisFrequente"]', 'option');
 				 //Gerenciamento de Riscos
-				 xpath = '//*[@id="x_gerenciamentosDeRiscos"]';
-				 limpaCampo(xpath, 0)
-				 preencheXpath(xpath, "Não Possui", 0);
+				 selecionaGerenciamentoDeRisco(registros[cellNames.get("GERENCIAMENTO DE RISCO")], '//*[@id="x_gerenciamentosDeRiscos"]', 'option')
+				 
 				 //Declaração de aceite
 				 clicarEmElementoDaTela('//*[@id="x_declaradoAceite"]', 0);
 				 //Avançar
@@ -610,6 +613,48 @@ public class DigitacaoSeguroNovoFrotaFuncionalidades extends rpaCommands{
 			 status = "Processado";
 		  }
    }
+   
+   /**
+    * @author ALZ_SUP54955
+    * @param tipo
+    * @param xpath
+    * @param tag
+    */
+   public static void selecionaGerenciamentoDeRisco(String tipo,String xpath , String tag){
+	   System.out.println()
+	   String [] riscos =  tipo.split(",");
+	   System.out.println(riscos.size())
+	   WebUI.delay(2)
+	   selecionaListaDeElementos(xpath,tag)
+	   for(int x=0;x <riscos.size();x++){
+		   System.out.println("["+x+"] ["+riscos[x].toString().trim()+"]");
+		   for(int i = 0; i < listOfElements.size(); i++){
+			   System.err.println("["+i+"] ["+listOfElements[i].getText()+"] ["+riscos[x].toString().trim()+"]")
+			   if(riscos[x].toString().trim().toString().contains(listOfElements[i].getText())){
+				   System.err.println("FOUND ["+i+"] ["+listOfElements[i].getText()+"]")
+				   int y = i+1;
+				   clicarEmElementoDaTelaControl('//*[@id="x_gerenciamentosDeRiscos"]/option['+y+']', 0)
+				   break
+			   }
+		   }
+	   }
+   }
+   
+   /**
+	* @author ALZ_SUP54955
+	* @param s
+	* @return
+	*/
+   public static String ajusteTipoTransporta(String s){
+	   String str; 
+	   if(s.equals("Não se aplica")){
+		   str = "Não se Aplica";
+	   } else {
+         str = s;	   
+	   }
+	   return str;
+   }
+   
    
    /**
 	* @author ALZ_SUP54955
@@ -775,9 +820,24 @@ public class DigitacaoSeguroNovoFrotaFuncionalidades extends rpaCommands{
 		   WebUI.delay(2);
 		   //Clique na linha para escolher o veículo desejado...
 		   selecionaPrimeiroItemListaDuploClick('//*[@id="myModal"]', 'tr') 
-		   //CLASSE DE BONUS 
-		   WebUI.delay(5);
-		   selecionaTipoSelecao(ajustBnus(item[cellNames.get("BÔNUS")]), '//*[@id="x_classeBonus"]', 'option');
+		   if(!item[cellNames.get("TIPO DE SEGURO")].equals("Seguro Novo")){
+		     //CLASSE DE BONUS 
+		     WebUI.delay(5);
+		     selecionaItemLista(ajustBnus(item[cellNames.get("BÔNUS")]), '//*[@id="x_classeBonus"]', 'option');
+		   } else {
+		     selecionaItemLista("0", '//*[@id="x_classeBonus"]', 'option');
+		   }
+		   
+		   System.out.println(item[ cellNames.get("VALOR REF. (COB CASCO VD)")].length())
+		   if(item[ cellNames.get("VALOR REF. (COB CASCO VD)")].length()>1 ){
+			   String str = item[ cellNames.get("VALOR REF. (COB CASCO VD)")].replaceAll(",00","")
+			   System.out.println(str);
+			   String strFinal = str.replace(".","")
+			   System.out.println(strFinal);
+			   preencheXpath('//*[@id="x_valorReferencia"]', strFinal, 0);
+			   commandTAB('//*[@id="x_valorReferencia"]')
+		   }
+		   
 		   //VALOR REF. (COB CASCO VD)
 		   //preencheXpath('//*[@id="x_valorReferencia"]', valorRef( item[cellNames.get("VALOR REF. (COB CASCO VD)")], 0) );
 		   //Zero km
@@ -795,7 +855,7 @@ public class DigitacaoSeguroNovoFrotaFuncionalidades extends rpaCommands{
 		   }
 		   //CPF PROPRIETARIO 
 		   limpaCampo('//*[@id="x_documentoProprietario"]', 1)
-		   preencheXpath('//*[@id="x_documentoProprietario"]', item[ cellNames.get("CPF/CNPJ SEGURADO")], 0);
+		   preencheXpath('//*[@id="x_documentoProprietario"]', item[ cellNames.get("CPF/CNPJ PROPRIETÁRIO")], 0);
 		   //Gravar
 		   clicarEmElementoDaTela('//*[@id="x_btngravar"]', 0);
 		   WebUI.delay(15);
@@ -877,9 +937,9 @@ public class DigitacaoSeguroNovoFrotaFuncionalidades extends rpaCommands{
 			 commandTAB(xpath)
 		   }
 		   }
-		 
+		   System.out.println()
 		   //Vidros, Lant., Faróis e Retr.
-		   selecionaItemLista(validaValorVidroContratado(item[ cellNames.get("Vidros, Lant., Faróis e Retr.") ]), '//*[@id="x_vidros"]', 'option');
+		   selecionaItemLista(validaValorVidroContratado( item[ cellNames.get("Vidros, Lant., Faróis e Retr.")] ), '//*[@id="x_vidros"]', 'option');
 		   //Acessórios gerais
 		   xpath = '//*[@id="x_aces_gerais"]';
 		   if(item[ cellNames.get("ACESSÓRIOS GERAIS") ].toString().length() > 0){
@@ -900,7 +960,12 @@ public class DigitacaoSeguroNovoFrotaFuncionalidades extends rpaCommands{
 		   //Assistência 24 horas
 		   selecionaItemLista(validaValorContratadoAss24hs(item[ cellNames.get("ASSISTÊNCIA 24H") ]), '//*[@id="x_assist24h"]', 'option');
 		   //Carro Reserva
-		   selecionaItemLista(validaValorContratadoCarroReserva(item[ cellNames.get("CARRO RESERVA") ]), '//*[@id="x_carro_reserva"]', 'option');
+		   //selecionaItemLista(validaValorContratadoCarroReserva(item[ cellNames.get("CARRO RESERVA") ]), '//*[@id="x_carro_reserva"]', 'option');
+		   if( item[ cellNames.get("CARRO RESERVA") ].length()>0){
+		     selecionaItemLista(item[ cellNames.get("CARRO RESERVA") ], '//*[@id="x_carro_reserva"]', 'option');
+		   } else {
+		     selecionaItemLista("Não contratada", '//*[@id="x_carro_reserva"]', 'option');
+		   }
 		   //Aplicar Configuração
 		   clicarEmElementoDaTela('//*[@id="o_3"]', 0);
 	
@@ -1179,6 +1244,10 @@ public class DigitacaoSeguroNovoFrotaFuncionalidades extends rpaCommands{
 				   limpaCampo(xpath, 0)
 				   preencheXpath(xpath,registros[cellNames.get("COMISSÃO")], 0);
 				   WebUI.delay(3);
+				   //Calcular
+				    clicarEmElementoDaTela('//*[@id="btnCalcular"]', 0);
+				   
+					WebUI.delay(10);
 				   //MENU
 				   selecionaItemLista("Menu", '//*[@id="tableOptMenu_"]', 'td');
 				   fecharJanelaAtual(1)

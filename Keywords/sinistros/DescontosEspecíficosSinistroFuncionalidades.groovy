@@ -49,12 +49,12 @@ public class DescontosEspecíficosSinistroFuncionalidades extends rpaCommands{
 	private static String cobertura = "49 Ressarcimento"
 	private static String status = "";
 	private static String baseData;
-	
+
 	private static int cellCheckAlert = 13;
 	private static Instant start;
 	private static Instant end;
 	private static Duration timeLapnse;
-	
+
 
 
 	/**
@@ -131,9 +131,9 @@ public class DescontosEspecíficosSinistroFuncionalidades extends rpaCommands{
 		timeLapnse = Duration.between( Instant.parse(times[2]), Instant.parse(times[3]));
 		String dataFinal = ExtractDates.dataAtual();
 		String horaFinal =  ExtractDates.horaAtualizada();
-		
+
 		try{
-		   enviarEmailDescontosEspecíficosSinistroDinamico(tipoAba, timeLapnse, dataInicio, dataFinal, horaInicial, horaFinal, baseData );
+			enviarEmailDescontosEspecíficosSinistroDinamico(tipoAba, timeLapnse, dataInicio, dataFinal, horaInicial, horaFinal, baseData );
 		} catch (Exception e){
 		}
 	}
@@ -149,7 +149,7 @@ public class DescontosEspecíficosSinistroFuncionalidades extends rpaCommands{
 			if(carregaDados()){
 				iniciaAplicacaoMatrizCommands('IntranetProdução');
 				realizaLoginIntraNetProducaoCommands(tipoAba);
-				//realizaLoginTelaIntraNetProducao('be02059','Barba888');
+			
 				WebUI.delay(15);
 				System.out.println()
 				menuGIS()
@@ -221,7 +221,7 @@ public class DescontosEspecíficosSinistroFuncionalidades extends rpaCommands{
 		} catch (Exception e){
 			WebUI.closeBrowser();
 			initDataFiles()
-			
+
 		}
 	}
 
@@ -287,7 +287,7 @@ public class DescontosEspecíficosSinistroFuncionalidades extends rpaCommands{
 				b = false
 			}
 		} catch (Exception e){
-		       
+
 		}
 	}
 
@@ -381,15 +381,15 @@ public class DescontosEspecíficosSinistroFuncionalidades extends rpaCommands{
 				selecionaItemLista('CPF / CNPJ', '//*[@id="dniafavor_tipoDoc"]', 'option')
 				preencheXpath('//*[@id="dniafavor_doc"]',sinistro[6], 0);
 				commandTAB('//*[@id="dniafavor_doc"]')
-				
-//				alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 3)
-//				if(alertListBlocList(alerta)){
-//					 evidencia = alerta;
-//					 exec = false
-//					 //Home
-//					 clickXpath('//*[@id="imgOptMenuBackHome"]', 5);
-//				} else {
-				
+
+				//				alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 3)
+				//				if(alertListBlocList(alerta)){
+				//					 evidencia = alerta;
+				//					 exec = false
+				//					 //Home
+				//					 clickXpath('//*[@id="imgOptMenuBackHome"]', 5);
+				//				} else {
+
 				//Endereço
 				selecionaItemLista(sinistro[17], '//*[@id="domiciliotype"]', 'option')
 				preencheXpath('//*[@id="domicilioaddressPart2"]',sinistro[18], 0);
@@ -410,47 +410,47 @@ public class DescontosEspecíficosSinistroFuncionalidades extends rpaCommands{
 				WebUI.delay(2);
 				System.out.println()
 				alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
-				
+
 				if(alertListAjuste(alerta)){
 					//Observação
 					preencheXpath('//*[@id="textoObs"]',".", 0);
 					selecionaItemLista('Aceitar', '//*[@id="sectionDatosPagRecSectionBar"]/table/tbody/tr/td', 'div')
 					WebUI.delay(2);
 				}
-			
+
 				alerta = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 3)
 				if(alertListBlocList(alerta)){
-			        evidencia = "Alerta: "+alerta;
+					evidencia = "Alerta: "+alerta;
 					exec = false
 				} else {
-				 String msg1 = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
-				  try{
-					  //Zerar ressarcimento
-					  selecionarRessarcimento('0,00', sinistro[14])
-					  //Aceitar
-					  selecionaItemLista('Aceitar', '//*[@id="SectionGarantiasSectionBar"]/table/tbody/tr/td', 'div')
-					  WebUI.delay(2);
-				  } catch (Exception e){}
-				
-				  String msg2 = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
-				  evidencia = msg1+" - "+msg2
-				  exec = true
-				  
+					String msg1 = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
+					try{
+						//Zerar ressarcimento
+						selecionarRessarcimento('0,00', sinistro[14])
+						//Aceitar
+						selecionaItemLista('Aceitar', '//*[@id="SectionGarantiasSectionBar"]/table/tbody/tr/td', 'div')
+						WebUI.delay(2);
+					} catch (Exception e){}
+
+					String msg2 = recuperaValor('//*[@id="dataErrorSection"]/table/tbody/tr/td[2]', 'innerText', 0)
+					evidencia = msg1+" - "+msg2
+					exec = true
+
 				}
-				
+
 				//Home
 				clickXpath('//*[@id="imgOptMenuBackHome"]', 5);
-				
-				}
-				
-				
-				
-//			    } else {
-//				exec = false
-				//Home
-//				clickXpath('//*[@id="imgOptMenuBackHome"]', 5);
-//				alerta
-//			}
+
+			}
+
+
+
+			//			    } else {
+			//				exec = false
+			//Home
+			//				clickXpath('//*[@id="imgOptMenuBackHome"]', 5);
+			//				alerta
+			//			}
 		} else {
 			exec = false
 			alerta = "Ressarcimento não efetuado"
@@ -532,8 +532,8 @@ public class DescontosEspecíficosSinistroFuncionalidades extends rpaCommands{
 			sendEmail.CreateEmail.createEmailSendMultipleFiles(sender, emaildestination, pwdsender, anexos, host, porta, tipoAba)
 		}
 	}
-	
-	
+
+
 	/**
 	 * @author Alz_sup54955
 	 * @param tipoAba
@@ -545,19 +545,19 @@ public class DescontosEspecíficosSinistroFuncionalidades extends rpaCommands{
 	 * @return
 	 */
 	public static enviarEmailDescontosEspecíficosSinistroDinamico(String tipoAba, Duration timeLapnse, String dataInicio, String dataFinal, String horaInicial, String horaFinal, String assunto){
-	  long segds = timeLapnse.toSeconds();
-	  String hours = timeLapnse.toHours()+"h "+
-	  timer.converteMinutos(timeLapnse.toHours(), timeLapnse.toMinutes())+"m "+
-	  timer.converteSegundos(timeLapnse.toMinutes(),segds)+"s";
-	   if(!carregaDados()){
-		  pathTxtEmail = "C:/Users/Public/RPA_ALLIANZ/Emails/Sinistros/DescontosEspecificosSinistro/ConfiguracoesDescontosEspecificosSinistro.txt";
-		  lerConfigurações(pathTxtEmail)
-		  String emaildestination = StringFormatter.formatterEmailDestination(FileInput.readFile(pathTxtEmail));
-		  List<String> anexos = new ArrayList<>();
-		  anexos[0] = "C:\\Users\\Public\\RPA_ALLIANZ\\Data Files\\Sinistro\\DescontosEspecíficosSinistro.xlsx"
-		  anexos[1] = "DescontosEspecíficosSinistro.xlsx"
-		  emailDinamico.enviaEmailDinamico(sender, emaildestination, tipoAba, anexos[0], anexos[1], emailDinamico.listaDeAlertas(data, cellCheckAlert)  , hours, horaInicial, horaFinal,  GetHost.getHostname() , dataInicio, dataFinal, assunto);
-		  FileInput.deletaArquivoPdf(pathFile);
+		long segds = timeLapnse.toSeconds();
+		String hours = timeLapnse.toHours()+"h "+
+				timer.converteMinutos(timeLapnse.toHours(), timeLapnse.toMinutes())+"m "+
+				timer.converteSegundos(timeLapnse.toMinutes(),segds)+"s";
+		if(!carregaDados()){
+			pathTxtEmail = "C:/Users/Public/RPA_ALLIANZ/Emails/Sinistros/DescontosEspecificosSinistro/ConfiguracoesDescontosEspecificosSinistro.txt";
+			lerConfigurações(pathTxtEmail)
+			String emaildestination = StringFormatter.formatterEmailDestination(FileInput.readFile(pathTxtEmail));
+			List<String> anexos = new ArrayList<>();
+			anexos[0] = "C:\\Users\\Public\\RPA_ALLIANZ\\Data Files\\Sinistro\\DescontosEspecíficosSinistro.xlsx"
+			anexos[1] = "DescontosEspecíficosSinistro.xlsx"
+			emailDinamico.enviaEmailDinamico(sender, emaildestination, tipoAba, anexos[0], anexos[1], emailDinamico.listaDeAlertas(data, cellCheckAlert)  , hours, horaInicial, horaFinal,  GetHost.getHostname() , dataInicio, dataFinal, assunto);
+			FileInput.deletaArquivoPdf(pathFile);
 		}
 	}
 
@@ -611,7 +611,7 @@ public class DescontosEspecíficosSinistroFuncionalidades extends rpaCommands{
 		System.out.println("\nAlert ["+r+"]")
 		return  r
 	}
-	
+
 	/**
 	 * @author be54955
 	 * @param alert

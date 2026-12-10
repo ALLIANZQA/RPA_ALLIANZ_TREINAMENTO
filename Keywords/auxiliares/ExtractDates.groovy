@@ -395,7 +395,7 @@ public class ExtractDates {
 		}
 		return strdt
 	}
-	
+
 	/**
 	 *
 	 * @param dt1
@@ -403,27 +403,27 @@ public class ExtractDates {
 	 * @return
 	 */
 	public static long difDiasDatas(String dt1, String dt2){
-		
+
 		int diaUm;
 		int mesUm;
 		int anoUm;
-		
+
 		int diaDois;
 		int mesDois;
 		int anoDois;
-		
+
 		DateTimeFormatter formatador = DateTimeFormatter.ofPattern("yyyyMMdd");
 		LocalDate data = LocalDate.parse(dt1, formatador);
 		diaUm = data.getDayOfMonth();
 		mesUm = data.getMonthValue();
 		anoUm = data.getYear();
-		
+
 		DateTimeFormatter formatadorDois = DateTimeFormatter.ofPattern("yyyyMMdd");
 		LocalDate dataDois = LocalDate.parse(dt2, formatadorDois);
 		diaDois = dataDois.getDayOfMonth();
 		mesDois = dataDois.getMonthValue();
 		anoDois = dataDois.getYear();
-		
+
 		LocalDate dataInicial = LocalDate.of(anoUm,mesUm,diaUm);
 		LocalDate dataFinal = LocalDate.of(anoDois,mesDois,diaDois);
 		long difDias = ChronoUnit.DAYS.between(dataInicial, dataFinal);

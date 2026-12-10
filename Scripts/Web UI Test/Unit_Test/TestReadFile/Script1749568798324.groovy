@@ -1,13 +1,44 @@
 
 
+import java.io.File
 import java.util.List
 
 import auxiliares.leitorPdf;
 import auxiliares.StringFormatter;
+import rpacommands.rpaCommands;
+
+
+String path="C:\\Users\\Alz_sup54955\\Downloads\\";
+//String nome="PDF da cotação"; 
+String ext=".pdf";
+
+//System.out.println("PATH "+rpaCommands.caminhoFonte)
+
+
+
+//System.out.println("["+retornaNomeArquivo()+"]")
+
+
+public static String retornaNomeArquivo(){
+	List<File> arquivosPdf = leitorPdf.identificaArquivo(rpaCommands.caminhoFonte,".pdf")
+	String nome;
+	for(int i=0;i<arquivosPdf.size();i++){
+	//	System.out.println("["+i+"] ["+arquivosPdf[i]+"]")
+		nome = arquivosPdf[i].toString().replace("C:\\Users\\Alz_sup54955\\Downloads\\", "");
+	}
+	return nome; 
+}
+
+
+//System.out.println( "NAME FILE " + )
+
+//System.out.println( "EXIST FILE "+leitorPdf.existeArquivoXpath(path, nome) )
+
+
 
 ArrayList<ArrayList<String>> cotacoes = new ArrayList<ArrayList<String>>();
 
-cotacoes.add(leitorPdf.pdfReaderNPagesList("C:\\Users\\Public\\132516643_9255_0.pdf"));
+cotacoes.add(leitorPdf.pdfReaderNPagesList("C:\\Users\\Alz_sup54955\\Downloads\\54a29c6b-cded-427d-b6cb-516371d14caf-PDF da cotação.pdf"));
 
 
 //cotacoes.add(leitorPdf.pdfReaderNPages("C:\\Users\\Public\\e5a2e3a5-2491-4d76-9618-371173528def@PDF da cotação (1).pdf"));

@@ -17,7 +17,7 @@ import internal.GlobalVariable as GlobalVariable
 
 try {
 	/**
-	 * Demanda IBLBDM-85220
+	 * Demanda IBLBDM-101233
 	 * Robô Cancelamento de Atribuições
 	 * Desenvolvimento: 04/05/2026
 	 * 
@@ -25,7 +25,7 @@ try {
 	 * INT - Ambiente de integração 
 	 *
 	 */
-	parcerias.CancelamentoApolicesSicoobFuncionalidades.fluxoCancelamentoApolicesSicoob('CancelamentoApolicesSicoob',"INT");
+	parcerias.CancelamentoApolicesSicoobFuncionalidades.fluxoCancelamentoApolicesSicoob('CancelamentoApolicesSicoob',"PRD");
 	WebUI.closeBrowser();
  }
    catch (Exception e) {

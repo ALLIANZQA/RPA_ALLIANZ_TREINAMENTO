@@ -1,0 +1,1247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="TestSuite" time="2697.884" tests="1" failures="0" errors="0">
+   <testsuite name="TestSuite" tests="1" failures="0" errors="0" time="2697.884" timestamp="2026-11-18 18:55:07" hostname="ALZ_SUP54955 - BRCLVLRPA07.agf.com.br" id="Test Suites/RPA FILES/TestSuite">
+      <properties>
+         <property name="deviceName" value=""/>
+         <property name="devicePlatform" value=""/>
+         <property name="logFolder" value="C:\\Users\\Public\\RPA_ALLIANZ\\Reports\\20261118_185502\\RPA FILES\\TestSuite\\20261118_185502"/>
+         <property name="logFiles" value="C:\\Users\\Public\\RPA_ALLIANZ\\Reports\\20261118_185502\\RPA FILES\\TestSuite\\20261118_185502\\execution0.log"/>
+         <property name="attachments" value=""/>
+         <property name="hostName" value="ALZ_SUP54955 - BRCLVLRPA07.agf.com.br"/>
+         <property name="os" value="Windows Server 2016 64bit"/>
+         <property name="katalonVersion" value="7.2.1.1"/>
+         <property name="browser" value="Chrome 158.0.0.0"/>
+         <property name="hostAddress" value="44.90.46.175"/>
+         <property name="sessionId" value="4516ffb19d5dd3842a7b05f518e38489"/>
+         <property name="seleniumVersion" value="3.141.59"/>
+         <property name="proxyInformation" value="ProxyInformation{proxyOption=USE_SYSTEM, proxyServerType=HTTP, password=, proxyServerAddress=, proxyServerPort=0, executionList=}"/>
+         <property name="platform" value="Windows Server 2016"/>
+      </properties>
+      <testcase name="Test Cases/Web UI Test/Backoffce/FluxoEnvioPDF" time="2697.377" classname="Test Cases/Web UI Test/Backoffce/FluxoEnvioPDF" status="PASSED">
+         <system-out><![CDATA[2026-11-18 18:55:07 - [TEST_CASE][PASSED] - Test Cases/Web UI Test/Backoffce/FluxoEnvioPDF: Test Cases/Web UI Test/Backoffce/FluxoEnvioPDF
+
+2026-11-18 18:55:08 - [TEST_STEP][PASSED] - try: Delayed 1 second(s)
+
+2026-11-18 18:55:08 - [TEST_STEP][PASSED] - FluxoEnvioPDF.fluxoEnvioDePDF("EnvioPDF"): Delayed 1 second(s)
+
+2026-11-18 18:55:14 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 18:55:19 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 18:55:24 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 18:55:29 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 18:55:30 - [MESSAGE][INFO] - Starting 'Chrome' driver
+
+2026-11-18 18:55:30 - [MESSAGE][INFO] - User set preference: ['prefs', '{download.default_directory= , profile.default_content_settings.popups=0.0, download.prompt_for_download=false, download.directory_upgrade=true, plugins.always_open_pdf_externally=true, pdfjs.disabled=true, safebrowsing.enabled=false, savefile.default_directory= , profile.default_content_setting_values.automatic_downloads=1.0, browser.enabled_labs_experiments=[download-bubble-v2@2, download-bubble@2]}']
+
+2026-11-18 18:55:30 - [MESSAGE][INFO] - User set preference: ['args', '[--start-maximized, --disable-infobars,  safebrowsing-disable-download-protection,  safebrowsing-disable-extension-blacklist, --test-type, --disable-extensions, --disable-features=DownloadBubble,DownloadBubbleV2,InsecureDownloadWarning, --safebrowsing-disable-download-protection, --disable-web-security, --allow-running-insecure-content]']
+
+2026-11-18 18:55:30 - [MESSAGE][INFO] - User set preference: ['CapabilityType.ACCEPT_SSL_CERTS', 'true']
+
+2026-11-18 18:55:30 - [MESSAGE][INFO] - User set preference: ['pageLoadStrategy', 'normal']
+
+2026-11-18 18:55:30 - [MESSAGE][INFO] - Action delay is set to 0 seconds
+
+2026-11-18 18:55:33 - [MESSAGE][PASSED] - Browser is opened with url: ''
+
+2026-11-18 18:55:48 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 18:55:48 - [MESSAGE][PASSED] - Current window maximized
+
+2026-11-18 18:55:51 - [MESSAGE][PASSED] - Navigate to 'https://www.br.intrallianz.com/ngx-intranet/public/home' successfully
+
+2026-11-18 18:55:56 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 18:55:58 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:56:01 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:56:02 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 18:56:12 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 18:56:14 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:56:16 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:56:18 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:56:36 - [MESSAGE][PASSED] - Delayed 17 second(s)
+
+2026-11-18 18:56:41 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 18:56:41 - [MESSAGE][PASSED] - Current window maximized
+
+2026-11-18 18:56:46 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 18:56:47 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 18:56:48 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 18:56:49 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 18:56:59 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 18:57:10 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 18:57:12 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:57:14 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:57:16 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:57:18 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:57:20 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:57:22 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:57:24 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:57:39 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 18:57:55 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 18:58:05 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 18:58:15 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 18:58:17 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:58:19 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:58:22 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 18:58:25 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 18:58:30 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 18:58:40 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 18:58:42 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:58:47 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 18:58:52 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 18:58:57 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 18:59:01 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 18:59:03 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:59:08 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 18:59:13 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 18:59:15 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 18:59:16 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 18:59:17 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 18:59:27 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 18:59:37 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 18:59:39 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:59:41 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:59:43 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:59:45 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:59:47 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:59:49 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:59:51 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 18:59:54 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:00:09 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:00:24 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:00:34 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:00:44 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:00:46 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:00:48 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:00:51 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:00:54 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:00:59 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:01:09 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:01:11 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:01:16 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:01:21 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:01:26 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:01:30 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:01:33 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:01:38 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:01:43 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:01:44 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:01:45 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:01:46 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:01:56 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:02:06 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:02:08 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:02:11 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:02:13 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:02:15 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:02:17 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:02:19 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:02:21 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:02:23 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:02:25 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:02:40 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:02:56 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:03:06 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:03:16 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:03:18 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:03:20 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:03:23 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:03:26 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:03:31 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:03:41 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:03:43 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:03:48 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:03:53 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:03:58 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:04:02 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:04:04 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:04:09 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:04:14 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:04:15 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:04:16 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:04:18 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:04:28 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:04:38 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:04:40 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:04:42 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:04:44 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:04:46 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:04:48 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:04:50 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:04:52 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:04:54 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:04:56 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:04:58 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:05:13 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:05:29 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:05:39 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:05:49 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:05:51 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:05:53 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:05:56 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:05:59 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:06:04 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:06:14 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:06:16 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:06:21 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:06:26 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:06:31 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:06:35 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:06:37 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:06:42 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:06:47 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:06:48 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:06:50 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:06:51 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:07:01 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:07:11 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:07:13 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:07:15 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:07:17 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:07:19 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:07:21 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:07:23 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:07:25 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:07:40 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:07:56 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:08:06 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:08:16 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:08:18 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:08:20 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:08:23 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:08:26 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:08:31 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:08:41 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:08:43 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:08:48 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:08:53 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:08:58 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:09:02 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:09:04 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:09:09 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:09:14 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:09:15 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:09:17 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:09:18 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:09:28 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:09:38 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:09:40 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:09:42 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:09:44 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:09:46 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:09:48 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:09:50 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:09:52 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:09:54 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:10:09 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:10:25 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:10:35 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:10:45 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:10:47 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:10:49 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:10:52 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:10:55 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:11:00 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:11:10 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:11:12 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:11:17 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:11:22 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:11:27 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:11:31 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:11:33 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:11:38 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:11:43 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:11:45 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:11:46 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:11:47 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:11:57 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:12:07 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:12:09 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:12:11 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:12:13 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:12:15 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:12:17 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:12:19 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:12:21 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:12:23 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:12:26 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:12:28 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:12:43 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:12:58 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:13:08 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:13:18 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:13:20 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:13:22 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:13:25 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:13:28 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:13:33 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:13:43 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:13:45 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:13:50 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:13:55 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:14:00 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:14:04 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:14:06 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:14:11 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:14:16 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:14:18 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:14:19 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:14:20 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:14:30 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:14:40 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:14:42 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:14:44 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:14:46 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:14:48 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:14:50 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:14:52 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:14:54 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:14:57 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:14:59 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:15:01 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:15:03 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:15:18 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:15:33 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:15:43 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:15:53 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:15:55 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:15:57 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:16:00 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:16:03 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:16:08 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:16:18 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:16:20 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:16:25 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:16:30 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:16:35 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:16:39 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:16:42 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:16:47 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:16:52 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:16:53 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:16:54 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:16:55 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:17:05 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:17:15 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:17:17 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:20 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:30 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:17:32 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:35 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:37 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:39 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:41 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:43 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:45 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:47 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:49 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:51 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:53 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:55 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:57 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:17:59 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:18:01 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:18:04 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:18:19 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:18:34 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:18:44 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:18:54 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:18:56 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:18:58 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:19:01 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:19:04 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:19:09 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:19:19 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:19:21 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:19:26 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:19:31 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:19:36 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:19:40 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:19:42 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:19:47 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:19:52 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:19:54 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:19:55 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:19:56 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:20:06 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:20:16 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:20:18 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:20:20 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:20:22 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:20:24 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:20:26 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:20:28 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:20:31 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:20:33 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:20:48 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:21:03 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:21:13 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:21:23 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:21:25 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:21:27 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:21:30 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:21:33 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:21:38 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:21:48 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:21:50 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:21:55 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:22:00 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:22:05 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:22:09 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:22:11 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:22:17 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:22:22 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:22:23 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:22:24 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:22:25 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:22:35 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:22:45 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:22:47 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:22:49 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:22:51 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:22:53 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:22:55 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:22:57 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:23:00 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:23:02 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:23:04 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:23:06 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:23:08 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:23:10 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:23:12 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:23:14 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:23:16 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:23:31 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:23:46 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:23:56 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:24:07 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:24:09 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:24:11 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:24:14 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:24:17 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:24:22 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:24:32 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:24:34 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:24:39 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:24:44 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:24:49 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:24:53 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:24:55 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:25:00 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:25:05 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:25:06 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:25:07 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:25:08 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:25:19 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:25:29 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:25:31 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:25:33 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:25:35 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:25:37 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:25:39 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:25:41 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:25:56 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:26:11 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:26:21 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:26:31 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:26:33 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:26:36 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:26:39 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:26:42 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:26:47 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:26:57 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:26:59 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:27:04 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:27:09 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:27:14 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:27:18 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:27:20 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:27:25 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:27:30 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:27:31 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:27:32 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:27:33 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:27:43 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:27:53 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:27:55 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:27:58 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:00 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:02 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:04 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:06 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:08 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:10 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:12 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:14 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:16 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:18 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:20 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:22 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:24 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:27 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:29 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:31 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:33 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:35 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:37 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:39 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:41 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:43 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:45 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:28:47 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:29:02 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:29:18 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:29:28 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:29:38 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:29:40 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:29:42 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:29:45 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:29:48 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:29:53 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:30:03 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:30:05 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:30:10 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:30:15 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:30:20 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:30:24 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:30:26 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:30:31 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:30:36 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:30:37 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:30:39 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:30:40 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:30:50 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:31:00 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:31:02 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:31:04 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:31:06 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:31:08 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:31:10 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:31:12 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:31:27 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:31:42 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:31:52 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:32:02 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:32:05 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:32:07 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:32:10 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:32:13 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:32:18 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:32:28 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:32:30 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:32:35 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:32:40 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:32:45 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:32:49 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:32:51 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:32:56 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:33:01 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:33:02 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:33:03 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:33:04 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:33:14 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:33:24 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:33:26 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:29 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:31 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:33 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:35 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:37 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:39 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:41 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:43 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:45 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:47 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:49 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:52 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:54 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:56 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:33:58 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:34:00 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:34:02 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:34:04 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:34:06 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:34:08 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:34:10 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:34:12 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:34:14 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:34:16 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:34:18 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:34:34 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:34:49 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:34:59 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:35:09 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:35:11 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:35:13 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:35:16 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:35:19 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:35:24 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:35:34 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:35:36 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:35:41 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:35:46 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:35:51 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:35:55 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:35:57 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:36:02 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:36:07 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:36:09 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:36:10 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:36:11 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:36:21 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:36:31 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:36:33 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:36:35 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:36:46 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:36:48 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:36:51 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:37:01 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:37:03 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:37:07 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:37:18 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:37:20 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:37:23 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:37:25 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:37:27 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:37:29 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:37:31 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:37:33 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:37:35 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:37:38 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:37:40 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:37:55 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:38:10 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:38:20 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:38:30 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:38:32 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:38:34 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:38:37 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:38:40 - [MESSAGE][PASSED] - Delayed 3 second(s)
+
+2026-11-18 19:38:45 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:38:55 - [MESSAGE][PASSED] - Delayed 10 second(s)
+
+2026-11-18 19:38:57 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:39:02 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:39:07 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:39:12 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:39:16 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:39:19 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:39:24 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:39:28 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:39:32 - [MESSAGE][PASSED] - Delayed 4 second(s)
+
+2026-11-18 19:39:32 - [MESSAGE][WARNING] - A browser is already opened. Closing browser and opening a new one
+
+2026-11-18 19:39:33 - [MESSAGE][INFO] - Starting 'Chrome' driver
+
+2026-11-18 19:39:33 - [MESSAGE][INFO] - User set preference: ['prefs', '{download.default_directory= , profile.default_content_settings.popups=0.0, download.prompt_for_download=false, download.directory_upgrade=true, plugins.always_open_pdf_externally=true, pdfjs.disabled=true, safebrowsing.enabled=false, savefile.default_directory= , profile.default_content_setting_values.automatic_downloads=1.0, browser.enabled_labs_experiments=[download-bubble-v2@2, download-bubble@2]}']
+
+2026-11-18 19:39:33 - [MESSAGE][INFO] - User set preference: ['args', '[--start-maximized, --disable-infobars,  safebrowsing-disable-download-protection,  safebrowsing-disable-extension-blacklist, --test-type, --disable-extensions, --disable-features=DownloadBubble,DownloadBubbleV2,InsecureDownloadWarning, --safebrowsing-disable-download-protection, --disable-web-security, --allow-running-insecure-content]']
+
+2026-11-18 19:39:33 - [MESSAGE][INFO] - User set preference: ['CapabilityType.ACCEPT_SSL_CERTS', 'true']
+
+2026-11-18 19:39:33 - [MESSAGE][INFO] - User set preference: ['pageLoadStrategy', 'normal']
+
+2026-11-18 19:39:35 - [MESSAGE][PASSED] - Browser is opened with url: ''
+
+2026-11-18 19:39:50 - [MESSAGE][PASSED] - Delayed 15 second(s)
+
+2026-11-18 19:39:50 - [MESSAGE][PASSED] - Current window maximized
+
+2026-11-18 19:39:53 - [MESSAGE][PASSED] - Navigate to 'https://www.br.intrallianz.com/ngx-intranet/public/home' successfully
+
+2026-11-18 19:39:58 - [MESSAGE][PASSED] - Delayed 5 second(s)
+
+2026-11-18 19:40:00 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:40:02 - [MESSAGE][PASSED] - Delayed 2 second(s)
+
+2026-11-18 19:40:04 - [MESSAGE][PASSED] - Delayed 1 second(s)
+
+2026-11-18 19:40:04 - [TEST_STEP][PASSED] - catch (Exception e): Browser is closed
+
+2026-11-18 19:40:04 - [TEST_STEP][PASSED] - err.println("Falha ao testar fluxo de envio de PDF" + e): null
+
+2026-11-18 19:40:04 - [TEST_STEP][PASSED] - closeBrowser(): Browser is closed
+
+2026-11-18 19:40:05 - [MESSAGE][PASSED] - Browser is closed]]></system-out>
+         <system-err><![CDATA[]]></system-err>
+      </testcase>
+      <system-out><![CDATA[2026-11-18 18:55:07 - [TEST_SUITE][PASSED] - TestSuite: Test Cases/Web UI Test/Backoffce/FluxoEnvioPDF]]></system-out>
+      <system-err><![CDATA[]]></system-err>
+   </testsuite>
+</testsuites>

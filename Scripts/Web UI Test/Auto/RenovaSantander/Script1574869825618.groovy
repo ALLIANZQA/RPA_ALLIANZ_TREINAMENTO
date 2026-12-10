@@ -18,7 +18,7 @@ import internal.GlobalVariable as GlobalVariable
 /**
  * @author be54955
  * 
- * Atualização 18/01/2024
+ * Atualização 09/12/2026
  * 
  * Atualização na - classe RenovaSantanderFuncionalidades - método : telaDadosBasicos()
  * linha 977  de: if (bErrorPresent == true) para: if (bErrorPresent == !true) 
@@ -39,7 +39,7 @@ import internal.GlobalVariable as GlobalVariable
  * 
  */
 try{
-	 auto.RenovaSantanderFuncionalidades.fluxoInicialRenovaSantander("RenovaSantander",'PRD', "24/08/2026" )
+	 auto.RenovaSantanderFuncionalidades.fluxoInicialRenovaSantander("RenovaSantander",'PRD', "25/12/2026" )
 	 WebUI.closeBrowser();
    } catch (Exception e){
 	// auto.RenovaSantanderFuncionalidades.enviarEmailError("Error", "RenovaSantander" );

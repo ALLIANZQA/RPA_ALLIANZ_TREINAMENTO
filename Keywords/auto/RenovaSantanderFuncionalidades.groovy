@@ -1651,6 +1651,7 @@ public class RenovaSantanderFuncionalidades extends rpaCommands {
 	 */
 	public static telaTabelaPreços(int i, String aba){
 		WebUI.delay(20)
+		System.out.println()
 		String telaTabelaPrecos = recuperaValor('//*[@id="cellAppPromptHeaderArea"]', 'textContent', 5)
 		System.err.println("telaTabelaPreços - tela ["+telaTabelaPrecos+"] validaTela ["+validaTela+"] Aba ["+aba+"]")
 
@@ -1699,7 +1700,6 @@ public class RenovaSantanderFuncionalidades extends rpaCommands {
 				clickXpath(selecionaPacote(sPacote), 3)
 				WebUI.delay(2)
 			}
-
 
 			if(aba.equals("RenovaSantanderSASAM2")){
 				//CALCULAR

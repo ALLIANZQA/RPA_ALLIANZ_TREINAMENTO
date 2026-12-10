@@ -21,20 +21,27 @@ import java.security.Security;
 
 public class ConfigOutlook {
 
-
-
+	public static String pathSMTPHost="C:\\Users\\Public\\RPA_ALLIANZ\\Emails\\Credenciais\\configEmailConfig.properties";
+	public static String auth; 
+	public static String enable; 
+	public static String hosts; 
+	public static String port; 
+	public static String protocols; 
+	public static String trust; 
+	
 	/**
 	 * @author ALZ_ServiceQA
 	 * @return
 	 */
 	public static Properties configureOutLook(String host, String porta ){
+		readConfigEmailConfig();
 		Properties props = new Properties();
-		props.put("mail.smtp.auth", "false");
-		props.put("mail.smtp.starttls.enable", "true");
-		props.put("mail.smtp.host", host);
-		props.put("mail.smtp.port", porta);
-		props.put("mail.smtp.ssl.protocols", "TLSv1.2");
-		props.put("mail.smtp.ssl.trust", "*");
+		props.put(auth, "false");
+		props.put(enable, "true");
+		props.put(hosts, host);
+		props.put(port, porta);
+		props.put(protocols, "TLSv1.2");
+		props.put(trust, "*");
 		System.out.println("configureOutLook done")
 		return props;
 	}
@@ -44,13 +51,32 @@ public class ConfigOutlook {
 	 * @return
 	 */
 	public static Properties configureOutLookAuth(String host, String porta ){
+		readConfigEmailConfig();
 		Properties props = new Properties();
-		props.put("mail.smtp.auth", "true");
-		props.put("mail.smtp.starttls.enable", "true");
-		props.put("mail.smtp.host", host);
-		props.put("mail.smtp.port", porta);
-		props.put("mail.smtp.ssl.protocols", "TLSv1.2");
-		props.put("mail.smtp.ssl.trust", "*");
+		props.put(auth, "true");
+		props.put(enable, "true");
+		props.put(hosts, host);
+		props.put(port, porta);
+		props.put(protocols, "TLSv1.2");
+		props.put(trust, "*");
 		return props;
 	}
+	
+	/**
+	 * @author ALZ_SUP54955
+	 */
+	public static void readConfigEmailConfig(){
+		Properties smtpHost  = new Properties();
+		FileInputStream fis = new FileInputStream(pathSMTPHost);
+		smtpHost .load(fis);
+		auth=smtpHost.getProperty("auth");
+		enable=smtpHost.getProperty("enable");
+		hosts=smtpHost.getProperty("host");
+		port=smtpHost.getProperty("port");
+		protocols=smtpHost.getProperty("protocols");
+		trust=smtpHost.getProperty("trust");
+	}
+	
+	
+	
 }

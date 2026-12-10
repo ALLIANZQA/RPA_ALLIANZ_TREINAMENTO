@@ -50,7 +50,7 @@ public class CreateEmail  extends rpaCommands{
 		try{
 			//	lerConfiguraçõesAuth(authPathConfigEmail)
 			//	lerConfiguraçõesAuthProp(authPathConfigEmailProp)
-			System.out.println(user+" "+pwdsender+" "+host+" "+porta)
+			
 			ConfigOutlook configEmail = new ConfigOutlook();
 			MessageFactory messageFactory = new MessageFactory(sender,user,pwdsender,emaildestination );
 			messageFactory.createAllMessageFiles(configEmail.configureOutLookAuth(host, porta), anexos, ramo, totalAlert,totalPassed, messagesAlerts,messagesPassed, startHour,endHours,totalHours,hostName,totalRegistros, porcentagem, porcentagemDeAlertas, dataInicio, dataFinal, assunto);

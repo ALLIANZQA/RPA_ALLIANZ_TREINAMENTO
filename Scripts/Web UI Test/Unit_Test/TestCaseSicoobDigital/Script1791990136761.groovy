@@ -25,12 +25,23 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 
+import java.text.NumberFormat;
+import java.text.ParseException;
+import java.util.Locale;
+
+
+
+String valorTexto = "R\$ 1.234,56";
+
 int parcelasPagas = 9;
 double valorAllianz = 226.49;
 int parcala = 12; 
 String vencimento = "11/04/2026";
 
-System.out.println("Data Calculada ["+calculaData(parcelasPagas,valorAllianz,parcala,vencimento)+"]");
+
+System.out.println("Double Value ["+converteReaisEmDoble(valorTexto)+"]" )
+
+//System.out.println("Data Calculada ["+calculaData(parcelasPagas,valorAllianz,parcala,vencimento)+"]");
 
 
 /**
@@ -128,6 +139,7 @@ public static String calculaData(int parcelasPagas, double valorAllianz, int par
 	}
 	return dtVencimento;
 }
+
 
 
 

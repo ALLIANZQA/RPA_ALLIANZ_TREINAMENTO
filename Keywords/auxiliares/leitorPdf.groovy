@@ -235,6 +235,21 @@ public class leitorPdf {
 		return arquivoNome;
 	}
 	
+	public static String pegaNomeDoArquivoXpath(String path, String nome){
+		String arquivoNome;
+		//String path = "C:\\Users\\Public\\";
+		String ext = ".pdf"
+		List<File> arquivosPdf =  identificaArquivo(path, ext)
+		System.out.println("Quantidade de arquivos PDF encontrados por nome: "+arquivosPdf.size());
+		for(int i = 0; arquivosPdf.size(); i++){
+			if(arquivosPdf[i].toString().contains(nome)){
+			  arquivoNome = arquivosPdf[i].toString()
+			  break
+			}
+		}
+		return arquivoNome;
+	}
+	
 	public static boolean existeArquivo(String nome){
 		boolean b=false;
 		String arquivoNome;
@@ -254,6 +269,27 @@ public class leitorPdf {
 		}
 		
 		
+		}
+		return arquivoNome;
+	}
+	
+	public static boolean existeArquivoXpath( String path, String nome ){
+		boolean b=false;
+		String arquivoNome;
+	//	String path = "C:\\Users\\Public\\";
+		String ext = ".pdf"
+		List<File> arquivosPdf =  identificaArquivo(path, ext)
+		System.out.println("Quantidade de arquivos PDF encontrados por nome: "+arquivosPdf.size());
+		if(arquivosPdf.size() >0){
+		  for(int i = 0; arquivosPdf.size(); i++){
+			  if(arquivosPdf[i].toString().contains(nome)){
+			     arquivoNome = arquivosPdf[i].toString()
+			     b=true;
+			     break
+			  } else if(arquivosPdf[i].toString().contains("null")){
+			 break;
+			}
+		  }
 		}
 		return arquivoNome;
 	}

@@ -29,9 +29,39 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
-String txt = "420246741 12/12 0 0 CART 09/04/2026 18/03/2027 226,73 Cobrado 15/04/2026 4033300"
+String txt = "09 RCF Gastos defesa 50.000,00 80 R\$ 182,83 R\$ 146,26 0,00";
 
-System.out.println(identificaParcelaDoRecibo(txt, "1/12"))
+
+
+String nTxt = txt.replaceAll( 'R\\$|[0-9]|\\.|,'  , "").trim();
+
+System.out.println( ajusteCobertura(nTxt) );
+
+
+public static String ajusteCobertura(String c){
+	System.err.println("\nalertListBloc ["+c+"]")
+	String  txt;
+	if(c.length()>4){
+		List<String> listOfAlerts = new ArrayList<String>()
+		listOfAlerts.add("Assistência  hs")
+			for(int i = 0; i < listOfAlerts.size(); i++){
+			System.err.println("["+i+"] ["+listOfAlerts[i]+"]")
+			if(c.contains(listOfAlerts[i])){
+				System.err.println("FOUND COB ["+i+"] ["+listOfAlerts[i]+"]")
+				txt = "Assistência 24 hs";
+				break
+			} else {
+			  txt=c;
+			}
+		}
+	}
+	System.out.println("\nAlert ["+txt+"]")
+	return  txt;
+}
+
+
+
+//System.out.println(identificaParcelaDoRecibo(txt, "1/12"))
 System.out.println()
 
 public static boolean identificaParcelaDoRecibo(String txt, String stop){
@@ -56,7 +86,7 @@ List<String> registros = new ArrayList<>();
 registros.add("Relatório de Recusas Endosso 11.08.2025 a 17.08.2025");
 registros.add("Relatório de Recusas Endosso 11.08.2025 a 17.08.2025");
 
-System.out.println("formata texto : "+formataTituloIndexFG(registros))
+//System.out.println("formata texto : "+formataTituloIndexFG(registros))
 
 
 

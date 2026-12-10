@@ -105,9 +105,9 @@ public class MessageRule extends AutoTemplateMessage{
 	public static String messageRules(String[] valores){
 		System.out.println(valores.size())
 		for(int i = 0; i < valores.size(); i++){
-			System.out.println(i+" - "+valores[i])
+			
 		}
-		System.out.println("MESSAGE RULES - RAMO\n"+valores[0])
+		
 		System.out.println()
 		switch (valores[0]){
 
